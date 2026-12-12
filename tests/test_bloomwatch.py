@@ -170,7 +170,7 @@ def test_summary_and_outputs(tmp_path):
     rows.append(dict(rows[0], date="2023-09-01", usable=0, reason="cloud/ice"))
     s = report.summarize(rows)
     assert s["usable"] == 6 and s["excluded"] == {"cloud/ice": 1}
-    assert s["years"][0]["mean_bloom_pct"] == 70.0 and s["peak"]["index_bloom_km2"] == 8.0
+    assert s["years"][0]["mean_bloom_pct"] == 70.0 and s["peak"]["bloom_km2"] == 8.0
     report.figure(rows, s, "test", str(tmp_path / "f.png"))
     wb = L.Waterbody.from_bbox((-116.1, 44.5, -116.0, 44.6), "Test")
     report.dashboard_json(rows, wb, analyze.Settings(), str(tmp_path / "d.json"))

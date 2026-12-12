@@ -89,8 +89,14 @@ def cmd_update(args):
         cfg["months"] = tuple(cfg["months"])
     st = analyze.Settings(**cfg)
     before = _count_rows(site)
+    chl_model = None
+    mp = os.path.join(site["dir"], "model", "chl_rf.joblib")
+    if os.path.exists(mp):
+        from bloomwatch.chl import ChlModel
+        chl_model = ChlModel.load(mp)
     ws = pipeline.run(wb, os.path.join(ROOT, "data"), start=None, end=None, threads=args.threads, st=st,
-                      maps=True, max_area_km2=site.get("max_area_km2", 3000))
+                      maps=True, max_area_km2=site.get("max_area_km2", 3000), chl_model=chl_model,
+                      truecolor=True)
     if ws.dir != site["dir"]:
         raise SystemExit(f"workspace {ws.dir} != site dir {site['dir']}; check site.json slug")
     report.write_all(ws, st)
@@ -121,6 +127,12 @@ def cmd_update(args):
         png = os.path.join(png_dir, os.path.basename(tif).replace(".tif", ".png"))
         if not os.path.exists(png):
             maps.class_png(tif, png, lake)
+        key = os.path.basename(tif)[:-len("_bloom.tif")]
+        tc = os.path.join(site["results"], "truecolor", f"{key}_truecolor.jpg")
+        pair = os.path.join(site["results"], "pair", f"{key}_pair.jpg")
+        if os.path.exists(tc) and (not os.path.exists(pair) or os.path.getmtime(pair) < os.path.getmtime(png)):
+            os.makedirs(os.path.dirname(pair), exist_ok=True)
+            maps.pair_png(tc, png, pair)
     freq = maps.frequency(os.path.join(site["results"], "maps"), lake, profile,
                           os.path.join(site["results"], "frequency"))
     with open(os.path.join(site["results"], "frequency", "index.json"), "w") as f:
@@ -144,7 +156,9 @@ def _count_rows(site):
 
 def _pending_images(site):
     a = load_assets(site)
-    imgs = sorted(glob.glob(os.path.join(site["results"], "png", "*.png")) +
+    # Only the side-by-side pairs (true color + map) and frequency maps go to the dashboard;
+    # the single PNGs stay in the repo and are used for the email.
+    imgs = sorted(glob.glob(os.path.join(site["results"], "pair", "*.jpg")) +
                   glob.glob(os.path.join(site["results"], "frequency", "*.png")))
     return [rel(p) for p in imgs if a.get(rel(p), {}).get("sha") != sha(p)]
 
@@ -183,12 +197,15 @@ def cmd_build(args):
     for r in rows:
         if not r["usable"]:
             continue
-        p = rel(os.path.join(site["results"], "png", f"{r['date']}_{r['satellite']}_bloom.png"))
-        if p in a:
-            mrows.append({"date": r["date"], "satellite": r["satellite"], "url": a[p]["url"],
-                          "index_bloom_pct": r["index_bloom_pct"], "index_bloom_km2": r["index_bloom_km2"],
-                          "visible_pct": r["visible_pct"]})
-    out["maps"] = {"rows": mrows, "meta": [{"label": "Legend", "value": "green = bloom, blue = open water, "
+        pr = rel(os.path.join(site["results"], "pair", f"{r['date']}_{r['satellite']}_pair.jpg"))
+        if pr in a:
+            mrows.append({"date": r["date"], "satellite": r["satellite"], "url": a[pr]["url"],
+                          "bloom_pct": r["bloom_pct"], "bloom_km2": r["bloom_km2"],
+                          "bloom25_pct": r.get("bloom25_pct"), "bloom25_km2": r.get("bloom25_km2"),
+                          "scum_pct": r.get("scum_pct"), "chl_median": r.get("chl_median"),
+                          "chl_p90": r.get("chl_p90"), "visible_pct": r["visible_pct"]})
+    out["maps"] = {"rows": mrows, "meta": [{"label": "Legend", "value": "blue = chl a < 10 µg/L, light green "
+                                            "= 10–25 µg/L, dark green = ≥ 25 µg/L, purple = surface scum (FAI), "
                                             "grey = cloud, light grey = exposed bed inside the outline"}]}
 
     # 3. freq: bloom-frequency maps
@@ -201,7 +218,7 @@ def cmd_build(args):
                     frows.append({"label": o["label"], "scenes": o["scenes"], "lake_mean_pct": o["lake_mean_pct"],
                                   "url": a[o["png"]]["url"]})
     out["freq"] = {"rows": frows, "meta": [{"label": "Definition", "value": "Share of usable June–October "
-                                            "dates on which each 20 m pixel was flagged as bloom."}]}
+                                            "dates on which each 20 m pixel had modeled chl a ≥ 10 µg/L or scum."}]}
 
     # 4. wqp + wqp_sites
     wd = os.path.join(site["results"], "wqp")
@@ -284,6 +301,12 @@ def cmd_build(args):
                            "p90_chl": round(float(r["p90"]), 3)})
         out["ref_chl"] = {"rows": rr, "meta": [{"label": "Source", "value": "King, Bean & Gohring, USGS data "
                           "release 10.5066/P9XULQAS: Random Forest modeled chlorophyll a by basin"}]}
+    p = os.path.join(site["dir"], "model", "chl_rf_cv.json")
+    if os.path.exists(p):
+        with open(p) as f:
+            cv = json.load(f)
+        out["model_cv"] = {"rows": cv["rows"], "meta": [{"label": "Model", "value": cv["method"]},
+                                                         {"label": "Cross-validation", "value": cv["cv"]}]}
     p = os.path.join(ref, "calibration_matchups.json")
     if os.path.exists(p):
         with open(p) as f:

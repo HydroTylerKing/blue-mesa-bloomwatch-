@@ -4,20 +4,24 @@
   "url": "/_blob/c88ea2b94b7fead29d9a20469dba0cd5"
  },
  "data/blue-mesa-reservoir-co/publish/freq.json": {
-  "sha": "b5fd236b5f7b8d2a",
-  "url": "/_blob/b41873d59f13f407221e87473fb96bc7"
+  "sha": "6d6f28b632123818",
+  "url": "/_blob/3a66a0828a2359fab46ac507dc32f04b"
  },
  "data/blue-mesa-reservoir-co/publish/maps.json": {
-  "sha": "62e3e853714f49c7",
-  "url": "/_blob/cbaa5c0f11d967f450d74d245e154b7d"
+  "sha": "0ac265db155c92f8",
+  "url": "/_blob/ca8fc542c965dbb8f6ef0569a8981940"
+ },
+ "data/blue-mesa-reservoir-co/publish/model_cv.json": {
+  "sha": "5ac0ed87ea0effdc",
+  "url": "/_blob/7e2bd3b7224bc1f9d9f8ae163534893b"
  },
  "data/blue-mesa-reservoir-co/publish/ref_chl.json": {
   "sha": "5e4dc4f4d21b2456",
   "url": "/_blob/c5b338c81566c9d999b579582b4cdef4"
  },
  "data/blue-mesa-reservoir-co/publish/scenes.json": {
-  "sha": "639db1486dcd9013",
-  "url": "/_blob/10bf54df9ebc7c7477450ce10194c5f0"
+  "sha": "e2506ceca0d805da",
+  "url": "/_blob/43b86363f1ee94386d8eb1efff0c23a8"
  },
  "data/blue-mesa-reservoir-co/publish/wqp.json": {
   "sha": "ca26f431ca36bb48",
@@ -28,52 +32,952 @@
   "url": "/_blob/f911639510b5a3bbdc82c2a06412f475"
  },
  "data/blue-mesa-reservoir-co/publish/zones.json": {
-  "sha": "e06538eb3b4a0177",
-  "url": "/_blob/e214ae0bf690ceda969edb995c3275ef"
+  "sha": "81d63909e0904c8c",
+  "url": "/_blob/447bdf7433865490c15befd3913d120c"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2017.png": {
-  "sha": "74e315296ec24450",
-  "url": "/_blob/b61ed2fba14c16c1cd7c7a336fd370ad"
+  "sha": "66d21a63765eddad",
+  "url": "/_blob/c1114feb40d95fd50c4be747e91992ef"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2018.png": {
-  "sha": "7f3e7e8d9ee4ce1f",
-  "url": "/_blob/4570c1a97ea6ef92e35413781bbe5985"
+  "sha": "1dc9cd60793cc817",
+  "url": "/_blob/010eed4c8b8cc164a4f4bcc18ba24994"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2019.png": {
-  "sha": "62634800123795e5",
-  "url": "/_blob/8f53f2e51a3e0ea4bfa24e64b4d330a1"
+  "sha": "3ed7b45d192d2afc",
+  "url": "/_blob/a2cc214392446315cd8b039e033faf14"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2020.png": {
-  "sha": "6523a20fe8832f7c",
-  "url": "/_blob/e0fc6f8d6069e896fb3f23e9f1fbc2d0"
+  "sha": "bc2904ae2a0ed25b",
+  "url": "/_blob/3ee140b063c5bc63f4fccfd78af29b57"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2021.png": {
-  "sha": "b245aec2f56d21ae",
-  "url": "/_blob/ea89e035c097dd9944d6ce4cd33c3776"
+  "sha": "0397803ea618843a",
+  "url": "/_blob/02e26e77a9aab468e97fc92e1e8880a9"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2022.png": {
-  "sha": "e52e17073cf7f74c",
-  "url": "/_blob/70208ae24496b4a4e3f8c91fd2c2f9ee"
+  "sha": "8f17f73be435b78e",
+  "url": "/_blob/5c2ef4e68052ee1f1d93fe5b860ce7a9"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2023.png": {
-  "sha": "ee7473b1900cf920",
-  "url": "/_blob/327fa587d6be90cadedb998095bd4ce2"
+  "sha": "6291a789acfc2046",
+  "url": "/_blob/1230e4a9658b35e01c0e613efd09658b"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2024.png": {
-  "sha": "712d60ebf95476b9",
-  "url": "/_blob/fd0ceec4e5c9d199b0699c709aa45300"
+  "sha": "ca499fa148dd1c0c",
+  "url": "/_blob/38a9cb000b4b47dcb267b03e3fe7f841"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2025.png": {
-  "sha": "c7957dd749280eb5",
-  "url": "/_blob/fbda44b6db1f5a8d2ef9ba34f24fffa6"
+  "sha": "2d3e151b91bf2d18",
+  "url": "/_blob/046ffef77e119d0948a4b83f77ff8c03"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2026.png": {
-  "sha": "2f3dd109ef204757",
-  "url": "/_blob/7a3d548e89247e854ad5156927f97492"
+  "sha": "2a8371ce0ec2f51f",
+  "url": "/_blob/a1e1d602ca77b5f12f414b8451e821ea"
  },
  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_all.png": {
-  "sha": "f89cf9166d1c56f0",
-  "url": "/_blob/c659bf71ef29fe398a24f9ed501b71f8"
+  "sha": "7bee25357840f627",
+  "url": "/_blob/8a2f4f0fda4f0487b99dc4c027855872"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2016-04-07_S2A_pair.jpg": {
+  "sha": "48a22bf558c99fdf",
+  "url": "/_blob/8a311b87274d732c6f591753307b5687"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2016-06-26_S2A_pair.jpg": {
+  "sha": "aeee9fdeee76c4a5",
+  "url": "/_blob/ffd46bd606a7057b73417a2d3de11666"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2016-07-16_S2A_pair.jpg": {
+  "sha": "c0c2fb883fc07301",
+  "url": "/_blob/3ee2a92a1fcba26dac0d12b3a81f034d"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2016-08-25_S2A_pair.jpg": {
+  "sha": "1ec5717b72c80f9a",
+  "url": "/_blob/c989ee198296cd4dd33842ff879b8feb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2016-09-14_S2A_pair.jpg": {
+  "sha": "c5dcaa21473c9477",
+  "url": "/_blob/ae57110c4c0076fef2dd5ef9f81fff01"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2016-11-13_S2A_pair.jpg": {
+  "sha": "085b78b899524b7c",
+  "url": "/_blob/cd1db45f8a7b30b0884759f8cf9b6f39"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-04-22_S2A_pair.jpg": {
+  "sha": "b1fca566af526350",
+  "url": "/_blob/a147818d99a92cfc40ac8bcdb5c5d605"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-05-12_S2A_pair.jpg": {
+  "sha": "a3eb8432983292a1",
+  "url": "/_blob/c3790fa6dcac4c3c1823f81ec02bfa70"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-06-16_S2B_pair.jpg": {
+  "sha": "b05fb27ccbf07053",
+  "url": "/_blob/693148f804c03ba4806fff481faf894e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-06-21_S2A_pair.jpg": {
+  "sha": "ada483646db353d2",
+  "url": "/_blob/048e71617497d7fdfea84ec3e5db8345"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-06-26_S2B_pair.jpg": {
+  "sha": "c7aa73b0499a9978",
+  "url": "/_blob/eb6712092e0d549fcf318f99d834bba8"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-07-01_S2A_pair.jpg": {
+  "sha": "f0d9f05d6b97d48c",
+  "url": "/_blob/0f738006be64add951f9c04be29769fa"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-07-16_S2B_pair.jpg": {
+  "sha": "d16154bed34e1c37",
+  "url": "/_blob/67242d4a7a34f1bb991efb01770ab134"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-07-31_S2A_pair.jpg": {
+  "sha": "6b78a8045196efdb",
+  "url": "/_blob/3d150ffb395141b76dc9f80c8ee13604"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-08-25_S2B_pair.jpg": {
+  "sha": "f0dc218aea0af6c5",
+  "url": "/_blob/ebb9b4ac0602a9f25049c8f6bd685bc9"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-09-09_S2A_pair.jpg": {
+  "sha": "81ce5fbb06f9bfd8",
+  "url": "/_blob/d4c7452a4c07979f51112eabb441561f"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-10-04_S2B_pair.jpg": {
+  "sha": "6fc23f7a1e4324ca",
+  "url": "/_blob/ae93a307050614391f388db1a24becd1"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-10-24_S2B_pair.jpg": {
+  "sha": "f4a8d65177d70fd7",
+  "url": "/_blob/f2118572e5d4e365de4c5d2e88669d75"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-11-13_S2B_pair.jpg": {
+  "sha": "40e20bd71521f7c9",
+  "url": "/_blob/44df5056f15b7ef382e52291e9af7557"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2017-11-28_S2A_pair.jpg": {
+  "sha": "ad4ca45f2541936d",
+  "url": "/_blob/4e38db5f74287b96d537e1b46347eba1"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-04-22_S2B_pair.jpg": {
+  "sha": "842682359213885f",
+  "url": "/_blob/44fa24f3fca4e3c7a1754445cf442f9e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-05-17_S2A_pair.jpg": {
+  "sha": "ef2f1a713122a930",
+  "url": "/_blob/a6be2ba7e754a3910bf915eef455d412"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-06-11_S2B_pair.jpg": {
+  "sha": "f62c06996e95e869",
+  "url": "/_blob/a3ae1d4eb208c04d5b3145a90b55c585"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-06-21_S2B_pair.jpg": {
+  "sha": "f62eb1fc503f1851",
+  "url": "/_blob/6902bd5bf998dd9b7f8a97e7ff3d2414"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-06-26_S2A_pair.jpg": {
+  "sha": "121a4b65385fa173",
+  "url": "/_blob/c5a52252556e3e19982d24ac20347caf"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-07-01_S2B_pair.jpg": {
+  "sha": "0d80d3a9a375df02",
+  "url": "/_blob/53dc0ab26bc8035cf7153342df4ea4f4"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-07-06_S2A_pair.jpg": {
+  "sha": "8970e66522b57e31",
+  "url": "/_blob/61648f9377f528a615b0e435cb543fcb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-07-11_S2B_pair.jpg": {
+  "sha": "438bcd0bd5e5b46c",
+  "url": "/_blob/6d43ebb4a834c3e4f3c6bcae336a9298"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-07-16_S2A_pair.jpg": {
+  "sha": "7a0a1cba4327ff90",
+  "url": "/_blob/ee1a2094b5db091b1e1a0b63ea2e4c99"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-07-21_S2B_pair.jpg": {
+  "sha": "6779072460ac97f6",
+  "url": "/_blob/7f6596ef1e00652feed76ae3fc00a642"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-08-10_S2B_pair.jpg": {
+  "sha": "6f20de9f9e2d9db8",
+  "url": "/_blob/619dd87f3095b662b79c84c8956fc711"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-08-20_S2B_pair.jpg": {
+  "sha": "c721d07546bf5b2d",
+  "url": "/_blob/5e0d70f54be1a696a102d756dff0a05f"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-08-30_S2B_pair.jpg": {
+  "sha": "dd18fdf020e8fd75",
+  "url": "/_blob/992e3c0e5b765eb558db6e8f346f42a0"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-09-09_S2B_pair.jpg": {
+  "sha": "c2d8af56bea32416",
+  "url": "/_blob/0ff880473a0f2eb9f85937e8e1be4bdb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-09-14_S2A_pair.jpg": {
+  "sha": "ab88ca609a2a9256",
+  "url": "/_blob/ddd148adb72bc167b6b46bd91f1dcaed"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2018-10-19_S2B_pair.jpg": {
+  "sha": "1a399fb4d0f78eca",
+  "url": "/_blob/474babe645350548ff8304dc754d6e51"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-06-01_S2A_pair.jpg": {
+  "sha": "88a750dfa1c21aa2",
+  "url": "/_blob/820690b499ee0d73f08b09d4ac2c2062"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-06-06_S2B_pair.jpg": {
+  "sha": "8a2b9a619a946378",
+  "url": "/_blob/24faf1bdb6a4cbf1accbb4b536c80cdb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-06-11_S2A_pair.jpg": {
+  "sha": "d2f5c736bde42dec",
+  "url": "/_blob/910d3cbc2c01d55ca5b4380bdf22dd8d"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-07-01_S2A_pair.jpg": {
+  "sha": "9efe4162257790cc",
+  "url": "/_blob/e4e25fefbf08569ff08e829e6174e6e1"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-07-11_S2A_pair.jpg": {
+  "sha": "bfc3e7339046ab2e",
+  "url": "/_blob/3811f7e006059e49d4cb61565a0bfe0f"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-07-16_S2B_pair.jpg": {
+  "sha": "054e018e40fb2cdf",
+  "url": "/_blob/ba823e20725f156855f8c51466233493"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-07-21_S2A_pair.jpg": {
+  "sha": "ba7f85138be773fa",
+  "url": "/_blob/c37fcc4edd72a499560e4f3e06ef6a9f"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-07-26_S2B_pair.jpg": {
+  "sha": "47e24fc4c4e9931f",
+  "url": "/_blob/d933bfab82dd6a62fe9b0f10b904442c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-07-31_S2A_pair.jpg": {
+  "sha": "93c5a4d4f97c8357",
+  "url": "/_blob/14f6a2d24f4801b8781b980296923d9b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-08-05_S2B_pair.jpg": {
+  "sha": "0a936849b572d069",
+  "url": "/_blob/b57908a3b0deea4e41a975068efde934"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-08-15_S2B_pair.jpg": {
+  "sha": "7b186e8b1d8dea74",
+  "url": "/_blob/594c4c6f9ec0f9bc44b7020d638ee32e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-08-20_S2A_pair.jpg": {
+  "sha": "b8faec356dab26de",
+  "url": "/_blob/7fff526c5c66d84becca4709efd1897a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-08-25_S2B_pair.jpg": {
+  "sha": "eebd6f81dd3c0e33",
+  "url": "/_blob/4f1a328228ae912ddd679ff7952947df"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-08-30_S2A_pair.jpg": {
+  "sha": "8071d6bb1c79eb1a",
+  "url": "/_blob/6ef2c60c6684c02cf170463ac2ea0cdc"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-09-04_S2B_pair.jpg": {
+  "sha": "c1760106fa94534b",
+  "url": "/_blob/448b227e0dcad655be819ca9bc166a3a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-09-09_S2A_pair.jpg": {
+  "sha": "e07b6891f3e12a5a",
+  "url": "/_blob/180fdc01a1831b06befc4cfba41ada19"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-09-14_S2B_pair.jpg": {
+  "sha": "abdbabf2ddc47a53",
+  "url": "/_blob/4e678bea0d7d75a6d4c65531cc4aa6dc"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-09-19_S2A_pair.jpg": {
+  "sha": "8872ca8d502f9aae",
+  "url": "/_blob/9777b44a94c3e29ced4384ce911179b4"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-09-24_S2B_pair.jpg": {
+  "sha": "e4aa842936c0aff4",
+  "url": "/_blob/319b2d71ef3ba3362cb8332e4c8b8b37"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-09-29_S2A_pair.jpg": {
+  "sha": "c18e10dc2a9ef257",
+  "url": "/_blob/cd20dabd12c7dfb6dd620f8abcfe1933"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-10-04_S2B_pair.jpg": {
+  "sha": "e021dd24ed6a8d24",
+  "url": "/_blob/0c8555d766235dd111af6ec5f4c1ba99"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-10-09_S2A_pair.jpg": {
+  "sha": "21117da8cab218b5",
+  "url": "/_blob/0e6d7f18db6d8229ff0b840da53bad04"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-10-14_S2B_pair.jpg": {
+  "sha": "c9f86057a71c97f5",
+  "url": "/_blob/7e355149dcfef0dce45ed34dd3fcf4d1"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-10-19_S2A_pair.jpg": {
+  "sha": "05b366b2ad1d0b4e",
+  "url": "/_blob/a71af043e5b5c2ebe9eaea319c447e22"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-10-24_S2B_pair.jpg": {
+  "sha": "2788b6a4a88eb98b",
+  "url": "/_blob/be1b1d06eacacb09f2b8e176fb34d07b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-11-03_S2B_pair.jpg": {
+  "sha": "4a6c4862eb0c6ed2",
+  "url": "/_blob/68fbeee692de032c9315b70192854e9f"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-11-08_S2A_pair.jpg": {
+  "sha": "df53b4b21e118932",
+  "url": "/_blob/7edc5c14387ad95ba25dd022ca267640"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-11-13_S2B_pair.jpg": {
+  "sha": "b4e6d8d0d48b3be0",
+  "url": "/_blob/95dbf51201cfb7b5433d2cc45f455b80"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2019-11-23_S2B_pair.jpg": {
+  "sha": "eb34688f055b80d1",
+  "url": "/_blob/11d8b0527d80b7d659999b6eb548fcd1"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-04-11_S2B_pair.jpg": {
+  "sha": "8bdd2543f4b8f976",
+  "url": "/_blob/fe13b662ab360b4c9232c56d8f081200"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-05-01_S2B_pair.jpg": {
+  "sha": "a77e71fef4eb7a01",
+  "url": "/_blob/6ff4ac3f73b86cdd9722e6cd547a6d04"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-05-06_S2A_pair.jpg": {
+  "sha": "11e2de9817f4eae2",
+  "url": "/_blob/7356709b97a4442b31319d5a442208fd"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-05-26_S2A_pair.jpg": {
+  "sha": "f187ed326956c214",
+  "url": "/_blob/802d2caf4f68b247e4dbc291fb70800e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-06-10_S2B_pair.jpg": {
+  "sha": "e958ec0f8aece52d",
+  "url": "/_blob/9f74dc47a6fbbaf779b97ba825370558"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-06-20_S2B_pair.jpg": {
+  "sha": "d93561b1864796a7",
+  "url": "/_blob/d3d5b170b02c45e2d8867a9df240d083"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-06-30_S2B_pair.jpg": {
+  "sha": "ea803aaecedf64b8",
+  "url": "/_blob/422d4c8e61411183956a2aa756b92f38"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-07-05_S2A_pair.jpg": {
+  "sha": "4525d9c89906d0ca",
+  "url": "/_blob/f290986657aa01a07445336cd5fc4418"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-07-10_S2B_pair.jpg": {
+  "sha": "85ff3f2d62897a62",
+  "url": "/_blob/9dc72d224ccb09eb2e2eaff6dc835ca3"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-07-20_S2B_pair.jpg": {
+  "sha": "a642ac9241ba6964",
+  "url": "/_blob/51dff15ef8fbd21d02df742e0114a505"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-07-30_S2B_pair.jpg": {
+  "sha": "a46d02c15c1fb327",
+  "url": "/_blob/97d3d75f8b3308d29b47b376eda779e0"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-08-04_S2A_pair.jpg": {
+  "sha": "0c707942c7140107",
+  "url": "/_blob/4d6bf02120a7d5189da106f0356f428c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-08-09_S2B_pair.jpg": {
+  "sha": "ac03956e254f1fc5",
+  "url": "/_blob/d9a88f2e734ae7b944a19edb9c321761"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-08-14_S2A_pair.jpg": {
+  "sha": "4719052632d007ec",
+  "url": "/_blob/eaddc441c8114d557b71b1c2cd44d1ff"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-08-19_S2B_pair.jpg": {
+  "sha": "7ba3e8c09ae0862d",
+  "url": "/_blob/1d07f409d0d98b18161edbe118fca0f2"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-08-24_S2A_pair.jpg": {
+  "sha": "2af30506f3411482",
+  "url": "/_blob/13a3d9b5d671ef542ed4823abb360f51"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-09-03_S2A_pair.jpg": {
+  "sha": "363534f166b8c5e2",
+  "url": "/_blob/78ac3e62a933efc403a76c26fdd2589a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-09-13_S2A_pair.jpg": {
+  "sha": "6b7f8af57f146d18",
+  "url": "/_blob/51876c2a267635d068efca043514fa98"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-09-18_S2B_pair.jpg": {
+  "sha": "e1a3ad9094b84367",
+  "url": "/_blob/5cbdc8635af7ec12ba49f9910faf8eac"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-09-23_S2A_pair.jpg": {
+  "sha": "8793dfe328d6164e",
+  "url": "/_blob/f4330c18fa2cb769d4273fc94d8d6b88"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-10-03_S2A_pair.jpg": {
+  "sha": "ad913c9ca4e2fd56",
+  "url": "/_blob/81f53640b4303608dbd931064d6414f8"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-10-13_S2A_pair.jpg": {
+  "sha": "a903d487cd27b90d",
+  "url": "/_blob/d3d573e247f902ac8794b9b7cdc053d7"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-10-18_S2B_pair.jpg": {
+  "sha": "512cb4be515e5217",
+  "url": "/_blob/a845346fb1e936390a0de90559dbd3e5"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-10-28_S2B_pair.jpg": {
+  "sha": "cd53dd234f37cda4",
+  "url": "/_blob/70b0cda9a890c3a3b4a041d00903f10d"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-11-02_S2A_pair.jpg": {
+  "sha": "6838d0b1f7830ea5",
+  "url": "/_blob/c881dc855c97224da18d28fe4fe58562"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2020-11-12_S2A_pair.jpg": {
+  "sha": "45b992d9ba1afd88",
+  "url": "/_blob/dfc9a463b9b1835899865d81b34cdd2b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-06-05_S2B_pair.jpg": {
+  "sha": "d0f2316350e41be8",
+  "url": "/_blob/5a940732c6df90ea20d595e350680086"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-07-05_S2B_pair.jpg": {
+  "sha": "b955f3de68f76db1",
+  "url": "/_blob/b99a78f5b3d6f27a8a12f8b27803bee2"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-07-15_S2B_pair.jpg": {
+  "sha": "b5d79488192112c1",
+  "url": "/_blob/04104eb36af990302088a942ed614248"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-07-20_S2A_pair.jpg": {
+  "sha": "45bbc17f694e2d46",
+  "url": "/_blob/bfe146c96e94c8f5020545d516294737"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-07-25_S2B_pair.jpg": {
+  "sha": "08871cc082ea1cc7",
+  "url": "/_blob/0ba878976db6a954cd903970f512b21d"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-07-30_S2A_pair.jpg": {
+  "sha": "184f88ee8afaa6ac",
+  "url": "/_blob/862b685a65c6988651faaa701229f378"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-08-04_S2B_pair.jpg": {
+  "sha": "f774b8680b4d1ff9",
+  "url": "/_blob/3c961a683b072b19f01abe6dbae986ff"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-08-09_S2A_pair.jpg": {
+  "sha": "ee9f618bf9b475e2",
+  "url": "/_blob/aea8d1b7632f5e0c2bca9b0f89ad5ab2"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-08-14_S2B_pair.jpg": {
+  "sha": "2cf627551279b592",
+  "url": "/_blob/515f210e868821f10ef56ab059d30002"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-08-24_S2B_pair.jpg": {
+  "sha": "d3bc023f67111598",
+  "url": "/_blob/2797b2d4bb4668df78e8161ce8e96302"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-08-29_S2A_pair.jpg": {
+  "sha": "c7607e73e7d236e2",
+  "url": "/_blob/7a3509f4f24c4cf419b775ca3b59b3d9"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-09-03_S2B_pair.jpg": {
+  "sha": "e460f69ec4969f59",
+  "url": "/_blob/322488040d431a38c10e114cdce35d68"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-10-03_S2B_pair.jpg": {
+  "sha": "3e3186f2cbca4aca",
+  "url": "/_blob/7595e15aad06ff83dc3b71e927bdaf3e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-10-18_S2A_pair.jpg": {
+  "sha": "d0eead3e97b1f1e9",
+  "url": "/_blob/3c54f0570fcc67308987452f27f61eb7"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-10-28_S2A_pair.jpg": {
+  "sha": "9f9fb041f7c98a43",
+  "url": "/_blob/0a58106475cdda8500a48ecd62ed4970"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-11-07_S2A_pair.jpg": {
+  "sha": "8c97cac976e0a8b5",
+  "url": "/_blob/643a9190c56512a474d8986a21dced8d"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-11-12_S2B_pair.jpg": {
+  "sha": "0460e20a743f7674",
+  "url": "/_blob/0c5de76ba4b24582c71491b52e1287cf"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2021-11-27_S2A_pair.jpg": {
+  "sha": "c430b7116b8e7f42",
+  "url": "/_blob/7f880948246bc4c4593a56a32e9712bb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-04-21_S2B_pair.jpg": {
+  "sha": "72d823ea50892901",
+  "url": "/_blob/fa77b40896a3cf12cf7fbc7205bde89b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-05-26_S2A_pair.jpg": {
+  "sha": "b5bb84f1b7f4c839",
+  "url": "/_blob/70667fd8dad41119529be3190186ce3b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-06-20_S2B_pair.jpg": {
+  "sha": "00f70a6a2f4579cb",
+  "url": "/_blob/2f846bfc56fd6ce7fc7d7969186a24f7"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-07-15_S2A_pair.jpg": {
+  "sha": "94a785b20e339894",
+  "url": "/_blob/a8e8e5b611312331c38f52e1b5df4208"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-07-20_S2B_pair.jpg": {
+  "sha": "f191c0a7875963f5",
+  "url": "/_blob/8bbc703127815c763966eae76de38ccb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-08-09_S2B_pair.jpg": {
+  "sha": "c77dbb1b272c71fc",
+  "url": "/_blob/c6d61eb381a6b72673ed566fc9a2eeee"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-08-14_S2A_pair.jpg": {
+  "sha": "78c1fe07b7a2589f",
+  "url": "/_blob/88d24f0e1e9a398e9fb87d33a3a9d102"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-08-24_S2A_pair.jpg": {
+  "sha": "bdaf69e4fddce85b",
+  "url": "/_blob/16042c12dd1bdf107038edcb7fa611bb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-08-29_S2B_pair.jpg": {
+  "sha": "4be4193c214015fe",
+  "url": "/_blob/331fb1fb6b276a2032318462cef30451"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-09-03_S2A_pair.jpg": {
+  "sha": "4239e46e280d27d0",
+  "url": "/_blob/5cba76846c076611103a4a4a2bfdfea8"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-09-08_S2B_pair.jpg": {
+  "sha": "2dbb143188badd0d",
+  "url": "/_blob/2142096d87addb5c56e4650364191224"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-09-18_S2B_pair.jpg": {
+  "sha": "724fe398ad91923b",
+  "url": "/_blob/8df50969a324259279e8de857006bbfb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-09-28_S2B_pair.jpg": {
+  "sha": "f57ec907bda5846e",
+  "url": "/_blob/bde63f99288bff68d9b1de90b1980a9c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-10-08_S2B_pair.jpg": {
+  "sha": "ad3c3faf595c9880",
+  "url": "/_blob/763a7d9f800c97522c200d93331bc6e0"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-10-13_S2A_pair.jpg": {
+  "sha": "f3e54964d86adf3d",
+  "url": "/_blob/0c39aa3b6bca2516277d51f66f03a2f8"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-10-18_S2B_pair.jpg": {
+  "sha": "45123828bd4a7e8a",
+  "url": "/_blob/434eefb0784a04c5fb4354737fc4d77a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-11-02_S2A_pair.jpg": {
+  "sha": "7325c90cea3e27c6",
+  "url": "/_blob/791280a7cce486ccfc9b49fb36069281"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2022-11-07_S2B_pair.jpg": {
+  "sha": "43a54093ada3f9f7",
+  "url": "/_blob/6f30d622492d14b40c9fb181ce1dc5c5"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-05-06_S2B_pair.jpg": {
+  "sha": "b1618dab0e35c68d",
+  "url": "/_blob/1e129674874189e29ef7672e3fff5efc"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-05-16_S2B_pair.jpg": {
+  "sha": "50d3af924d6e1985",
+  "url": "/_blob/1804f01a6e5e5cc35657449f4b65ca62"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-05-21_S2A_pair.jpg": {
+  "sha": "db8858fecd3a5f85",
+  "url": "/_blob/caac3eb86699fd17976d008d11eded17"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-06-10_S2A_pair.jpg": {
+  "sha": "6a735149c34533cd",
+  "url": "/_blob/fec3df99e58c6da17a119ef2345fe230"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-06-20_S2A_pair.jpg": {
+  "sha": "24c946c2809c94ec",
+  "url": "/_blob/de89375cc811f8ba7b7365f4a0ea3673"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-06-25_S2B_pair.jpg": {
+  "sha": "a2430a5f7f1bd6e3",
+  "url": "/_blob/7da64a279f652be48bea25865a0d845c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-06-30_S2A_pair.jpg": {
+  "sha": "3c05e60bba01a84e",
+  "url": "/_blob/ff79be92318b642c318c33c600066c69"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-07-05_S2B_pair.jpg": {
+  "sha": "dd92143176dcc91d",
+  "url": "/_blob/97a32411e855253192500f135c259fe7"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-07-15_S2B_pair.jpg": {
+  "sha": "67a2a497128bfbd4",
+  "url": "/_blob/809370789fce2de586d86feddd3affe5"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-07-20_S2A_pair.jpg": {
+  "sha": "43132d108d916172",
+  "url": "/_blob/20a0884efdb5cf5b10aec02c1ea91b1e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-07-25_S2B_pair.jpg": {
+  "sha": "4e98cb031288c204",
+  "url": "/_blob/eecc8d035babcccac72593109c495525"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-07-30_S2A_pair.jpg": {
+  "sha": "bc7fe463257aeac6",
+  "url": "/_blob/275f9d4712d1dac151f0a91fbb9557b0"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-08-04_S2B_pair.jpg": {
+  "sha": "c71b6029d71e39a3",
+  "url": "/_blob/f9b0b8dc78f0f461cc7a554d9ab5ab02"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-08-09_S2A_pair.jpg": {
+  "sha": "5758d657c65c1bdb",
+  "url": "/_blob/3aa9227d90d0a133915c21a9f594b20e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-08-14_S2B_pair.jpg": {
+  "sha": "52c266663498c82d",
+  "url": "/_blob/db052c95bd952d3af52583e24687f28a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-08-19_S2A_pair.jpg": {
+  "sha": "aa0aacf4c8723506",
+  "url": "/_blob/a3cdd88e5db3aa5c551213723635c8de"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-08-24_S2B_pair.jpg": {
+  "sha": "e8241813c0b2b4d2",
+  "url": "/_blob/90d50317cfd16239bcd3777a42a21741"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-08-29_S2A_pair.jpg": {
+  "sha": "f8caa16a4579d60b",
+  "url": "/_blob/baf51aee17a7d3336aac27d0e83d4a50"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-09-08_S2A_pair.jpg": {
+  "sha": "87a4ec0f73322b3f",
+  "url": "/_blob/4c2d4d34717c1e81594bccfc7920b237"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-09-23_S2B_pair.jpg": {
+  "sha": "8e6de6a3a877c24e",
+  "url": "/_blob/744417d324514340ab239218c2720607"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-09-28_S2A_pair.jpg": {
+  "sha": "a9589b3dafe5da78",
+  "url": "/_blob/1bc44a0fb3150d5c5d8392360045321a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-10-08_S2A_pair.jpg": {
+  "sha": "728f7039e25de8de",
+  "url": "/_blob/e37ad7d63959272273c06479fc402b16"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-10-13_S2B_pair.jpg": {
+  "sha": "83e71f64914123cf",
+  "url": "/_blob/7965e64cc1dae96d38e6a65a2f51ccfe"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-10-23_S2B_pair.jpg": {
+  "sha": "e426f226988bff18",
+  "url": "/_blob/6e41a1b6b8d3a5dd4f81c2b5e6b6461a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-10-28_S2A_pair.jpg": {
+  "sha": "2a559562e0a16cc6",
+  "url": "/_blob/12bc077bce113c5e4c7dd6bb2284e9c7"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-11-02_S2B_pair.jpg": {
+  "sha": "f63999bc66cb5931",
+  "url": "/_blob/f1933530dba165b52587de0cb9b68ea2"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-11-07_S2A_pair.jpg": {
+  "sha": "1a1705bc1cfa57b5",
+  "url": "/_blob/62e8ebea933573828fa559f4d3e5509c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-11-12_S2B_pair.jpg": {
+  "sha": "1efdfed79cfcb585",
+  "url": "/_blob/08c8c7b14e68e98e46515c716a4d7248"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-11-17_S2A_pair.jpg": {
+  "sha": "cac2760c5f8c1ad2",
+  "url": "/_blob/e2378ef0e73b05bc9e56f8b10455d618"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-11-22_S2B_pair.jpg": {
+  "sha": "ab164a6aad058862",
+  "url": "/_blob/b5272091b2b79f38cd5905b0f6ddfe05"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2023-11-27_S2A_pair.jpg": {
+  "sha": "a6c3c83bc5d1f0fe",
+  "url": "/_blob/2d699c871a95ce133af63f53daf461f8"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-04-05_S2A_pair.jpg": {
+  "sha": "67672770cec9a0c2",
+  "url": "/_blob/b6bce4ccd2bdecf3ad24bd0f560f06b0"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-04-10_S2B_pair.jpg": {
+  "sha": "d3ebfdda05b8ade6",
+  "url": "/_blob/e8f158d902596631f4b7569f31c298e6"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-04-25_S2A_pair.jpg": {
+  "sha": "e2dfdcb2c613b3f5",
+  "url": "/_blob/1b62f4699b7da7d66e9c5abfc7bd75f9"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-04-30_S2B_pair.jpg": {
+  "sha": "10baf453d84789d4",
+  "url": "/_blob/34e4edddc69695ba7b7ced574abcbc17"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-05-30_S2B_pair.jpg": {
+  "sha": "0a0a369fa1fb3efb",
+  "url": "/_blob/b606447a475a4069483d9f3d64c71c1e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-06-09_S2B_pair.jpg": {
+  "sha": "c862e364552330f6",
+  "url": "/_blob/d5b9347eda28f215ad0f50fd2bde7a56"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-06-24_S2A_pair.jpg": {
+  "sha": "1277a457d2e347ba",
+  "url": "/_blob/720a7a3194f5312a1681e22c32f2009f"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-07-04_S2A_pair.jpg": {
+  "sha": "a191884a6b1789ff",
+  "url": "/_blob/5ae11da392ca69c6e7c885afc7192f5c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-07-09_S2B_pair.jpg": {
+  "sha": "bfaf17b24d0f4a54",
+  "url": "/_blob/ee6f7dc43f482265f91cee1c6c3c1843"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-07-14_S2A_pair.jpg": {
+  "sha": "260982938c306567",
+  "url": "/_blob/e4514d16c0aa32fd3453a0fc24bd60b3"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-07-24_S2A_pair.jpg": {
+  "sha": "4878c3d794fe8f92",
+  "url": "/_blob/b2b602649db79b1e26f577fd970d97a3"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-07-29_S2B_pair.jpg": {
+  "sha": "7be7190eeff944c8",
+  "url": "/_blob/e03c4d92792709296274c257adea5bad"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-08-03_S2A_pair.jpg": {
+  "sha": "402916bb4d7a0038",
+  "url": "/_blob/2da15478bec9e558e5917cda9b4581a3"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-08-08_S2B_pair.jpg": {
+  "sha": "6756ea0f8545e2da",
+  "url": "/_blob/eeb17f733dbcdbd3853bac6cdc9313af"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-08-18_S2B_pair.jpg": {
+  "sha": "304d5fec29934fd5",
+  "url": "/_blob/a01c27864f471e1d1f894048fc3788c1"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-09-02_S2A_pair.jpg": {
+  "sha": "9618d7c406c1903c",
+  "url": "/_blob/50ca3a070ff4b0ae33cbd24555e857c9"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-09-07_S2B_pair.jpg": {
+  "sha": "3b244a587d9b4e0b",
+  "url": "/_blob/9832dc5edd1408e4b489dd6e8bba1683"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-09-12_S2A_pair.jpg": {
+  "sha": "9f89724eaa5b1d26",
+  "url": "/_blob/94cf7030dbb4774f7e072fce474f9288"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-09-22_S2A_pair.jpg": {
+  "sha": "8ac193752020289e",
+  "url": "/_blob/d4033191ba0a658443e0be3300125922"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-09-27_S2B_pair.jpg": {
+  "sha": "cf2c699f473639d3",
+  "url": "/_blob/6a73e53600cf89e88c8f8d588af2aec2"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-10-02_S2A_pair.jpg": {
+  "sha": "aa8147004c820165",
+  "url": "/_blob/6050b15500fcaf48857b66583725161e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-10-07_S2B_pair.jpg": {
+  "sha": "ffb1bb65c3cf8c06",
+  "url": "/_blob/3bdcdc7448278beea46bae44ba998c47"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-10-22_S2A_pair.jpg": {
+  "sha": "475afdc73d8e9d4b",
+  "url": "/_blob/43da9b93000b07818b2e01a908a19484"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-11-01_S2A_pair.jpg": {
+  "sha": "b74284c68d527cf9",
+  "url": "/_blob/45eb9aed3f0f0c683cffda6b387365f0"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-11-11_S2A_pair.jpg": {
+  "sha": "e17be26f0795236d",
+  "url": "/_blob/cfd1d748c0d4a65ca08c52f69d89b7fa"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-11-16_S2B_pair.jpg": {
+  "sha": "04b2eec43e891b67",
+  "url": "/_blob/174c2852bf867781fa2878d1a77f0158"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2024-11-21_S2A_pair.jpg": {
+  "sha": "e9b5a1b6f123150a",
+  "url": "/_blob/89bfc06e3457106c8cc5e41a4d5e4113"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-04-10_S2C_pair.jpg": {
+  "sha": "442d4239a31649bf",
+  "url": "/_blob/97c61141b45e35474bc591066974a00e"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-04-20_S2C_pair.jpg": {
+  "sha": "847e3ca1031529a3",
+  "url": "/_blob/8cf8a1ac6f617dd5f49dfab54f8f3c0c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-04-22_S2A_pair.jpg": {
+  "sha": "2c12a14209baed26",
+  "url": "/_blob/3a621ec04bdd6494b48ca78e93deea7b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-05-10_S2C_pair.jpg": {
+  "sha": "d314ebfdd4f3e43e",
+  "url": "/_blob/d345a148cf4bf6998648a0b83bcd177f"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-05-20_S2C_pair.jpg": {
+  "sha": "e51a6a65f5717ec6",
+  "url": "/_blob/b465a2d78936d509e52cbd1fdd229380"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-05-25_S2B_pair.jpg": {
+  "sha": "b4a73292914f2df5",
+  "url": "/_blob/a60d1678f4e41f44418afcc0247e2622"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-06-14_S2B_pair.jpg": {
+  "sha": "1e9c0250d2bf487d",
+  "url": "/_blob/bba36c85a1922653fe7fd56b2c9e38c7"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-06-19_S2C_pair.jpg": {
+  "sha": "9de06e9b25127219",
+  "url": "/_blob/374ab79c6f4e2210ceea507b488a679b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-06-29_S2C_pair.jpg": {
+  "sha": "332859d471cf6677",
+  "url": "/_blob/4ca7d736ad2584bb26a3d9d481178f72"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-07-09_S2C_pair.jpg": {
+  "sha": "02c9c69aa4110ff5",
+  "url": "/_blob/2934733a56897b65fcf24c78ab25ffe2"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-07-14_S2B_pair.jpg": {
+  "sha": "c78ece93e0f0de99",
+  "url": "/_blob/4f27144358c7e018f94e8b13d9d33994"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-08-03_S2B_pair.jpg": {
+  "sha": "5c077d712d57e6cd",
+  "url": "/_blob/e33b34720975baffd4e6290b2da1e154"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-08-13_S2B_pair.jpg": {
+  "sha": "a2938f81fd014e02",
+  "url": "/_blob/1969df4e7c0008ff6374392642ae61e6"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-08-18_S2C_pair.jpg": {
+  "sha": "1fa023ab6d450b9d",
+  "url": "/_blob/4337175b5c95b63dee6af1660424a8fc"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-08-28_S2C_pair.jpg": {
+  "sha": "440db8c3774ad6d8",
+  "url": "/_blob/445f56ab99105721303045b62787c399"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-09-07_S2C_pair.jpg": {
+  "sha": "b73e9f52cae5f25d",
+  "url": "/_blob/ee7c14625df88f7e091cc6b53affee3c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-10-02_S2B_pair.jpg": {
+  "sha": "ab17ac5336c1c5f0",
+  "url": "/_blob/41be3b0b61ed6b63b9787f87388b6fc1"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-10-07_S2C_pair.jpg": {
+  "sha": "a22fe325150f8c4d",
+  "url": "/_blob/1b5820322c72d2ed95de2d1ebb402e74"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-10-17_S2C_pair.jpg": {
+  "sha": "2bbe7c000bdd7ede",
+  "url": "/_blob/c802e8d4ee22f434e21743d51fed6206"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-10-19_S2A_pair.jpg": {
+  "sha": "08327362e76bd7a2",
+  "url": "/_blob/41b751a63466424e1af9c5d50df8f7c5"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-10-22_S2B_pair.jpg": {
+  "sha": "aa7fbf7a392bd36c",
+  "url": "/_blob/875a2023ff871fbf76f2403027d02b6a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-10-27_S2C_pair.jpg": {
+  "sha": "07560ed705b80627",
+  "url": "/_blob/66448bbc93a8cc2741ccce7b85009cc4"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2025-11-16_S2C_pair.jpg": {
+  "sha": "48dcbe5d167be92e",
+  "url": "/_blob/309419b2ef0cd16ed9e0817964038e65"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-05-15_S2C_pair.jpg": {
+  "sha": "284bd7d3a0f7cf15",
+  "url": "/_blob/4df623d1ebf0fff7df56b237b28ed0b6"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-06-19_S2B_pair.jpg": {
+  "sha": "a4510ddc44e4b85b",
+  "url": "/_blob/241a09dd104d1018ca33002b834a9746"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-07-04_S2C_pair.jpg": {
+  "sha": "e503a291ad9d81dc",
+  "url": "/_blob/8edf7bc4cdaa611075476e85de04783c"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-07-14_S2C_pair.jpg": {
+  "sha": "e493d4a01fc29f2e",
+  "url": "/_blob/ec15bd4672299ff441a0e8ed35b938bb"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-07-19_S2B_pair.jpg": {
+  "sha": "e98f5d9071573bcd",
+  "url": "/_blob/493388caf63913abff0e94e15003f1f7"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-07-24_S2C_pair.jpg": {
+  "sha": "086a3b15de699113",
+  "url": "/_blob/9a855f124bcd7a3867842b844e382d0b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-08-08_S2B_pair.jpg": {
+  "sha": "4daecbd746c0bdc7",
+  "url": "/_blob/e2c8a4988eb06bb1c82998fee6ff978a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-08-15_S2A_pair.jpg": {
+  "sha": "1e895d4d2f25ebc9",
+  "url": "/_blob/22ae02f10181f77212ee697028f78b6b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-09-22_S2C_pair.jpg": {
+  "sha": "799c6c65484ac2b6",
+  "url": "/_blob/4fbda7db8d7f083233c110e9f10f7a56"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-09-27_S2B_pair.jpg": {
+  "sha": "b6aeede1de5af6e6",
+  "url": "/_blob/25fb5f92f6f5ef223414e151b6da5e9b"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-10-02_S2C_pair.jpg": {
+  "sha": "9c11407813cfb894",
+  "url": "/_blob/c6e77e161fa5709e7cbccb8844a334c0"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-10-07_S2B_pair.jpg": {
+  "sha": "8f341503b564f599",
+  "url": "/_blob/65c9950f7b3e16dcbfaaf70efc58320f"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-10-12_S2C_pair.jpg": {
+  "sha": "4031037f8625bbea",
+  "url": "/_blob/ec25faafc6492e4d7fd491fc05148ce2"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-10-17_S2B_pair.jpg": {
+  "sha": "773ceba609bab65f",
+  "url": "/_blob/a06671b8980364d0b8fecf182e7462da"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-10-27_S2B_pair.jpg": {
+  "sha": "21d45554e76e00c3",
+  "url": "/_blob/cfc7c89ba335f9c6a85f8ee52ca5dd6a"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-11-03_S2A_pair.jpg": {
+  "sha": "8ef42e80cd7f96d2",
+  "url": "/_blob/bff0284d4a451e03e534b63d4c45f390"
+ },
+ "data/blue-mesa-reservoir-co/results/pair/2026-11-11_S2C_pair.jpg": {
+  "sha": "946c5077e03c6288",
+  "url": "/_blob/dd3a9ae94d57a0cfc5f09ea136b50049"
  },
  "data/blue-mesa-reservoir-co/results/png/2016-04-07_S2A_bloom.png": {
   "sha": "120663fe5585afb8",

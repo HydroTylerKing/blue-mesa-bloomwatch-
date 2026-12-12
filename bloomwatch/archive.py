@@ -36,6 +36,8 @@ BUCKET = "usgs-wma-sentinel-2-aqr-acolite-dsf"
 PREFIX = "version_01"
 BASE = f"https://{BUCKET}.s3.us-west-2.amazonaws.com"
 BANDS = ["B02", "B03", "B04", "B05", "B08", "B11"]
+# Extra bands used by the chlorophyll model (King et al. 2025 predictors).
+MODEL_BANDS = ["B01", "B06", "B07", "B8A"]
 SCENE_RE = re.compile(r"(S2[ABC]_MSIAQR_(\d{8})T(\d{6})_N\d{4}_R(\d{3})_T(\w{5})_(\d{8}T\d{6}))_B04\.tif$")
 
 
@@ -233,7 +235,7 @@ def acquisition_from_folder(folder: str) -> "Acquisition":
 
 
 def fetch_acquisition(acq: Acquisition, grid: Grid, lake: np.ndarray, out_dir: str,
-                      min_visible: float = 0.5, force: bool = False):
+                      min_visible: float = 0.5, force: bool = False, extra_bands=()):
     """Write the acquisition's bands for the lake grid to out_dir.
 
     Returns (visible_fraction, wrote_all_bands). The flags and blue band are
@@ -244,7 +246,7 @@ def fetch_acquisition(acq: Acquisition, grid: Grid, lake: np.ndarray, out_dir: s
     if os.path.exists(done) and not force:
         with open(done) as f:
             d = json.load(f)
-        have = all(os.path.exists(os.path.join(out_dir, f"{acq.key}_{b}.tif")) for b in BANDS)
+        have = all(os.path.exists(os.path.join(out_dir, f"{acq.key}_{b}.tif")) for b in list(BANDS) + list(extra_bands))
         if not d["complete"] or have:
             return d["visible"], d["complete"]
 
@@ -262,8 +264,9 @@ def fetch_acquisition(acq: Acquisition, grid: Grid, lake: np.ndarray, out_dir: s
     write("B02", blue)
     complete = visible >= min_visible
     if complete:
-        for b in BANDS[1:]:
-            write(b, read_band(acq, b, grid))
+        for b in list(BANDS[1:]) + list(extra_bands):
+            if not os.path.exists(os.path.join(out_dir, f"{acq.key}_{b}.tif")) or force:
+                write(b, read_band(acq, b, grid))
     with open(done, "w") as f:
         json.dump({"visible": visible, "complete": complete,
                    "parts": acq.parts}, f)

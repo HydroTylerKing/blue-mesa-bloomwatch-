@@ -40,13 +40,16 @@ def zone_stats(map_dir, masks, pixel_km2):
         with rasterio.open(tif) as src:
             c = src.read(1)
         for name, zm in masks.items():
-            water = zm & ((c == 0) | (c == 1))
-            bloom = zm & (c == 1)
+            water = zm & np.isin(c, (0, 1, 3, 4))
+            bloom = zm & np.isin(c, (1, 3, 4))
+            b25 = zm & np.isin(c, (3, 4))
             cloud = zm & (c == 255)
             nw = int(water.sum())
             rows.append({"date": m.group(1), "satellite": m.group(2), "zone": name,
                          "visible_water_km2": round(nw * pixel_km2, 3),
                          "bloom_km2": round(float(bloom.sum()) * pixel_km2, 3),
                          "bloom_pct": round(100 * float(bloom.sum()) / nw, 2) if nw else None,
+                         "bloom25_km2": round(float(b25.sum()) * pixel_km2, 3),
+                         "bloom25_pct": round(100 * float(b25.sum()) / nw, 2) if nw else None,
                          "cloud_pct": round(100 * float(cloud.sum()) / max(int(zm.sum()), 1), 1)})
     return rows

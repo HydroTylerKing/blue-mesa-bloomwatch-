@@ -23,14 +23,26 @@ def load_rows(path):
     with open(path) as f:
         for r in csv.DictReader(f):
             d = dt.date.fromisoformat(r["date"])
-            row = {k: _num(v) if k not in ("date", "satellite", "tiles", "reason") else v for k, v in r.items()}
+            row = {k: _num(v) if k not in ("date", "satellite", "tiles", "reason", "method") else v for k, v in r.items()}
             row.update(date=r["date"], year=d.year, month=d.month, usable=int(float(r["usable"] or 0)))
+            _headline(row)
             rows.append(row)
     return rows
 
 
+def _headline(row):
+    """Headline bloom measure: modeled chl >= lower level (or scum) when the chlorophyll
+    model ran, else the NDCI/FAI index."""
+    if "bloom_pct" not in row:
+        rf = row.get("method") == "rf-chl"
+        row["bloom_pct"] = row.get("elevated_pct") if rf else row.get("index_bloom_pct")
+        row["bloom_km2"] = row.get("elevated_km2") if rf else row.get("index_bloom_km2")
+    return row
+
+
 def summarize(rows, season=(6, 10)):
     """Per-year stats over usable scenes in the bloom season (default June-October)."""
+    rows = [_headline(r) for r in rows]
     u = [r for r in rows if r["usable"]]
     by_year = defaultdict(list)
     for r in u:
@@ -38,20 +50,21 @@ def summarize(rows, season=(6, 10)):
             by_year[r["year"]].append(r)
     years = []
     for y, rs in sorted(by_year.items()):
-        pk = max(rs, key=lambda r: r["index_bloom_km2"] or 0)
+        pk = max(rs, key=lambda r: r["bloom_km2"] or 0)
         sam = [r["sam_bloom_pct"] for r in rs if r["sam_bloom_pct"] is not None]
         years.append({
             "year": y, "scenes": len(rs),
-            "mean_bloom_pct": round(mean(r["index_bloom_pct"] for r in rs), 1),
-            "median_bloom_pct": round(median(r["index_bloom_pct"] for r in rs), 1),
-            "peak_bloom_km2": pk["index_bloom_km2"], "peak_bloom_pct": pk["index_bloom_pct"], "peak_date": pk["date"],
-            "scenes_over_25pct": sum(1 for r in rs if (r["index_bloom_pct"] or 0) >= 25),
+            "mean_bloom_pct": round(mean(r["bloom_pct"] for r in rs), 1),
+            "median_bloom_pct": round(median(r["bloom_pct"] for r in rs), 1),
+            "peak_bloom_km2": pk["bloom_km2"], "peak_bloom_pct": pk["bloom_pct"], "peak_date": pk["date"],
+            "scenes_over_25pct": sum(1 for r in rs if (r["bloom_pct"] or 0) >= 25),
+            "mean_bloom25_pct": round(mean(r.get("bloom25_pct") or 0 for r in rs), 1),
             "sam_mean_pct": round(mean(sam), 1) if sam else None,
         })
-    pk = max(u, key=lambda r: r["index_bloom_km2"] or 0) if u else None
+    pk = max(u, key=lambda r: r["bloom_km2"] or 0) if u else None
     months = defaultdict(list)
     for r in u:
-        months[r["month"]].append(r["index_bloom_pct"])
+        months[r["month"]].append(r["bloom_pct"])
     reasons = defaultdict(int)
     for r in rows:
         if not r["usable"]:
@@ -59,7 +72,7 @@ def summarize(rows, season=(6, 10)):
     return {
         "acquisitions": len(rows), "usable": len(u), "excluded": dict(reasons),
         "first_date": rows[0]["date"] if rows else None, "last_date": rows[-1]["date"] if rows else None,
-        "peak": {k: pk[k] for k in ("date", "index_bloom_km2", "index_bloom_pct", "visible_pct")} if pk else None,
+        "peak": {k: pk.get(k) for k in ("date", "bloom_km2", "bloom_pct", "bloom25_pct", "visible_pct")} if pk else None,
         "monthly_median_bloom_pct": {m: round(median(v), 1) for m, v in sorted(months.items())},
         "years": years,
     }
@@ -71,11 +84,14 @@ def figure(rows, summary, title, path):
     import matplotlib.dates as mdates
     import matplotlib.pyplot as plt
 
-    u = [r for r in rows if r["usable"]]
+    u = [_headline(r) for r in rows if r["usable"]]
     blue, orange, grey = "#2a6fdb", "#e07b1f", "#9aa0a6"
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(11, 7.5), gridspec_kw={"height_ratios": [3, 2]})
     d = [dt.date.fromisoformat(r["date"]) for r in u]
-    a1.scatter(d, [r["index_bloom_pct"] for r in u], s=14, color=blue, label="Chlorophyll index", zorder=3)
+    a1.scatter(d, [r["bloom_pct"] for r in u], s=14, color=blue, label="Chl a ≥ 10 µg/L or scum", zorder=3)
+    b25 = [(x, r.get("bloom25_pct")) for x, r in zip(d, u) if r.get("bloom25_pct") is not None]
+    if b25:
+        a1.scatter([x for x, _ in b25], [y for _, y in b25], s=14, color="#1f6e35", label="Chl a ≥ 25 µg/L or scum", zorder=4)
     sam = [(x, r["sam_bloom_pct"]) for x, r in zip(d, u) if r["sam_bloom_pct"] is not None]
     if sam:
         a1.scatter([x for x, _ in sam], [y for _, y in sam], s=14, facecolors="none", edgecolors=orange,
@@ -95,7 +111,7 @@ def figure(rows, summary, title, path):
     ys = summary["years"]
     if len(ys) >= 2:
         x = [y["year"] for y in ys]
-        a2.bar(x, [y["mean_bloom_pct"] for y in ys], color=blue, width=0.6, label="Index, Jun–Oct mean")
+        a2.bar(x, [y["mean_bloom_pct"] for y in ys], color=blue, width=0.6, label="≥ 10 µg/L, Jun–Oct mean")
         sm = [(y["year"], y["sam_mean_pct"]) for y in ys if y["sam_mean_pct"] is not None]
         if sm:
             a2.scatter([a for a, _ in sm], [b for _, b in sm], color=orange, zorder=3, label="SAM2, Jun–Oct mean")
@@ -110,7 +126,7 @@ def figure(rows, summary, title, path):
     else:
         mm = summary["monthly_median_bloom_pct"]
         x = [int(m) for m in mm]
-        a2.bar(x, list(mm.values()), color=blue, width=0.6, label="Index, median by month")
+        a2.bar(x, list(mm.values()), color=blue, width=0.6, label="≥ 10 µg/L, median by month")
         a2.set_xticks(range(1, 13))
         a2.set_xticklabels(["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"])
         a2.set_xlim(0.4, 12.6)
@@ -132,14 +148,19 @@ def dashboard_json(rows, wb, settings, path):
     """{rows, meta}: the format the Data-dashboard template reads."""
     from . import analyze
     out_rows = []
-    for r in rows:
+    for r in map(_headline, rows):
         out_rows.append({
             "date": r["date"], "year": r["year"], "month": r["month"], "satellite": r["satellite"],
             "usable": r["usable"], "reason": r["reason"], "visible_pct": r["visible_pct"],
-            "visible_water_km2": r["visible_water_km2"], "index_bloom_km2": r["index_bloom_km2"],
-            "index_bloom_pct": r["index_bloom_pct"], "sam_bloom_km2": r["sam_bloom_km2"],
+            "visible_water_km2": r["visible_water_km2"], "index_bloom_km2": r["bloom_km2"],
+            "index_bloom_pct": r["bloom_pct"], "sam_bloom_km2": r["sam_bloom_km2"],
             "sam_bloom_pct": r["sam_bloom_pct"], "ndci_median": r["ndci_median"],
             "haze_blue": r["haze_blue"], "scum_only_pct": r["scum_only_pct"],
+            "bloom_pct": r["bloom_pct"], "bloom_km2": r["bloom_km2"],
+            "elevated_pct": r.get("elevated_pct"), "elevated_km2": r.get("elevated_km2"),
+            "bloom25_pct": r.get("bloom25_pct"), "bloom25_km2": r.get("bloom25_km2"),
+            "scum_pct": r.get("scum_pct"), "scum_km2": r.get("scum_km2"),
+            "chl_median": r.get("chl_median"), "chl_p90": r.get("chl_p90"), "method": r.get("method"),
         })
     meta = [
         {"label": "analyze.py", "value": inspect.getsource(analyze), "type": "code", "lang": "python"},

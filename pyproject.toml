@@ -18,6 +18,8 @@ dependencies = [
     "requests",
     "matplotlib",
     "pillow",
+    "scikit-learn==1.9.1",  # must match the version the chlorophyll model was saved with
+    "joblib",
 ]
 
 [project.optional-dependencies]

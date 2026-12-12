@@ -57,7 +57,7 @@ class LakeWorkspace:
 
 def run(wb: Waterbody, workdir: str, start=None, end=None, threads: int = 8, st: Settings = Settings(),
         res: float = 20.0, model=None, maps: bool = False, keep_scenes: bool = False,
-        max_area_km2: float = 3000.0):
+        max_area_km2: float = 3000.0, chl_model=None, truecolor: bool = False):
     if wb.area_km2 > max_area_km2:
         raise SystemExit(f"{wb.name} is {wb.area_km2:,.0f} km2. Use --res 60 (or raise --max-area) "
                          "for very large lakes; at 20 m it needs a lot of memory and download.")
@@ -92,7 +92,8 @@ def run(wb: Waterbody, workdir: str, start=None, end=None, threads: int = 8, st:
         with A.gdal_env():
             folder = os.path.join(ws.scenes, acq.key)
             need = st.min_visible if acq.date.month in st.months else 1.01   # flags only out of season
-            vis, complete = A.fetch_acquisition(acq, ws.grid, ws.amask, folder, need)
+            vis, complete = A.fetch_acquisition(acq, ws.grid, ws.amask, folder, need,
+                                                extra_bands=A.MODEL_BANDS if chl_model is not None else ())
             return acq, folder, vis, complete
 
     t0, n = time.time(), 0
@@ -115,14 +116,18 @@ def run(wb: Waterbody, workdir: str, start=None, end=None, threads: int = 8, st:
                 row.update(visible_pct=round(100 * vis, 1), usable=0, reason="cloud/ice")
             else:
                 s = load_acquisition(folder, acq.key)
-                m, cls, _ = metrics(s, ws.amask, px, st, model=model)
+                m, cls, _ = metrics(s, ws.amask, px, st, model=model, chl_model=chl_model)
                 row.update(m)
                 if maps and row["usable"]:
+                    from .maps import CLASS_COLORS, truecolor_png
                     with rasterio.open(os.path.join(maps_dir, f"{acq.key}_bloom.tif"), "w",
                                        **ws.grid.profile("uint8", 255)) as dst:
                         dst.write(cls, 1)
-                        dst.write_colormap(1, {0: (30, 90, 200, 255), 1: (220, 30, 30, 255),
-                                               2: (0, 0, 0, 0), 255: (160, 160, 160, 255)})
+                        dst.write_colormap(1, {k: v for k, v in CLASS_COLORS.items()})
+                    if truecolor:
+                        tc_dir = os.path.join(ws.results, "truecolor")
+                        os.makedirs(tc_dir, exist_ok=True)
+                        truecolor_png(s, ws.amask, os.path.join(tc_dir, f"{acq.key}_truecolor.jpg"))
             if not keep_scenes:
                 # Band files are only needed again for SAM2 training, which re-fetches them.
                 for fn in os.listdir(folder):
@@ -132,7 +137,7 @@ def run(wb: Waterbody, workdir: str, start=None, end=None, threads: int = 8, st:
             out.flush()
             el = time.time() - t0
             log(f"[{n}/{len(todo)}] {row['date']} {row['satellite']} visible {row['visible_pct']}% "
-                f"{'bloom ' + str(row['index_bloom_pct']) + '%' if row['usable'] else row['reason']}"
+                f"{"bloom " + str(row.get("elevated_pct", row["index_bloom_pct"])) + "%" if row["usable"] else row["reason"]}"
                 f"  eta {el / n * (len(todo) - n) / 60:.0f} min")
     out.close()
     _sort_csv(ws.csv)

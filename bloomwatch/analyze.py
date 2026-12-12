@@ -14,7 +14,12 @@ from bloomseg.s2io import Scene
 
 FIELDS = ["date", "satellite", "tiles", "lake_km2", "visible_pct", "water_km2", "visible_water_km2",
           "index_bloom_km2", "index_bloom_pct", "ndci_median", "ndci_p90", "chla_est_median",
-          "haze_blue", "scum_only_pct", "usable", "reason", "sam_bloom_km2", "sam_bloom_pct"]
+          "haze_blue", "scum_only_pct", "usable", "reason", "sam_bloom_km2", "sam_bloom_pct",
+          "chl_median", "chl_p90", "elevated_km2", "elevated_pct", "bloom25_km2", "bloom25_pct",
+          "scum_km2", "scum_pct", "method"]
+
+# Class codes in the per-date map GeoTIFFs.
+C_LOW, C_ELEV, C_OUT, C_BLOOM, C_SCUM, C_CLOUD = 0, 1, 2, 3, 4, 255
 
 
 @dataclass
@@ -31,13 +36,19 @@ class Settings:
     # Months to analyze. Elsewhere a date is recorded but marked "outside season"
     # (ice and low winter sun give false blooms on northern and mountain lakes).
     months: tuple = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+    # Chlorophyll-model levels (µg/L) when a ChlModel is given.
+    chl_elevated: float = 10.0
+    chl_bloom: float = 25.0
 
 
 def load_acquisition(folder: str, key: str) -> Scene:
     bands = {}
-    for b in ["B02", "B03", "B04", "B05", "B08", "B11"]:
+    for b in ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B11"]:
         import rasterio
-        with rasterio.open(os.path.join(folder, f"{key}_{b}.tif")) as src:
+        fn = os.path.join(folder, f"{key}_{b}.tif")
+        if not os.path.exists(fn) and b in ("B01", "B06", "B07", "B8A"):
+            continue
+        with rasterio.open(fn) as src:
             a = src.read(1).astype(np.float32)
             profile = src.profile
         a[a == -32768] = np.nan
@@ -73,7 +84,33 @@ def scene_water(s: Scene, lake: np.ndarray):
     return w
 
 
-def metrics(s: Scene, lake: np.ndarray, px_km2: float, st: Settings, model=None, sam_tile=512):
+def smooth_bands(bands, mask, size=3):
+    """Mean of each band over a size x size window, using only `mask` pixels
+    (matches the small-window medians the chlorophyll model was trained on)."""
+    k = np.ones((size, size), np.float32)
+    from scipy.ndimage import convolve
+    out = {}
+    for b, a in bands.items():
+        ok = mask & np.isfinite(a)
+        num = convolve(np.where(ok, a, 0).astype(np.float32), k, mode="constant")
+        den = convolve(ok.astype(np.float32), k, mode="constant")
+        with np.errstate(invalid="ignore", divide="ignore"):
+            out[b] = np.where(mask & (den > 0), num / den, np.nan).astype(np.float32)
+    return out
+
+
+def predict_chl(s: Scene, vw: np.ndarray, chl_model):
+    """Per-pixel chlorophyll a (µg/L) over visible open water; NaN elsewhere."""
+    from .chl import BANDS as CB, features
+    sm = smooth_bands({b: s.bands[b] for b in CB}, vw)
+    X = features({b: sm[b][vw] for b in CB})
+    out = np.full(vw.shape, np.nan, np.float32)
+    out[vw] = chl_model.predict(X)
+    return out
+
+
+def metrics(s: Scene, lake: np.ndarray, px_km2: float, st: Settings, model=None, sam_tile=512,
+            chl_model=None):
     inv = ix.invalid_mask(s)
     visible = float((lake & ~inv).sum() / max(int(lake.sum()), 1))
     water = scene_water(s, lake)
@@ -120,8 +157,36 @@ def metrics(s: Scene, lake: np.ndarray, px_km2: float, st: Settings, model=None,
         sam = vw & (prob >= 0.5)
         row["sam_bloom_km2"] = round(float(sam.sum() * px_km2), 4)
         row["sam_bloom_pct"] = round(100 * float(sam.sum()) / nvw, 2)
-    cls = np.full(lake.shape, 2, np.uint8)       # 0 water, 1 bloom, 2 outside lake, 255 cloud
-    cls[water] = 0
-    cls[bloom] = 1
-    cls[lake & inv] = 255
+    cls = np.full(lake.shape, C_OUT, np.uint8)
+    cls[water] = C_LOW
+    if chl_model is not None and row["usable"]:
+        # Cloud edges and thin haze around clouds raise FAI and red-edge signals:
+        # leave a 2-pixel (40 m) ring around clouds out of the chlorophyll classes.
+        ring = ndimage.binary_dilation(inv, iterations=2) & ~inv
+        vw = vw & ~ring
+        nvw = max(int(vw.sum()), 1)
+        cls[lake & ring] = C_CLOUD
+        c = predict_chl(s, vw, chl_model)
+        with np.errstate(invalid="ignore"):
+            # Surface scum: high FAI, but SWIR stays near zero (land, shoals and
+            # shoreline mixed pixels raise B11 with B08), and not on the shore.
+            inner = ndimage.binary_erosion(water, iterations=2)
+            scum = vw & inner & (ix.fai(s) > st.fai_scum) & (s.bands["B11"] < 0.25 * s.bands["B08"])
+            elev = vw & ((c >= st.chl_elevated) | scum)
+            b25 = vw & ((c >= st.chl_bloom) | scum)
+        cv = c[vw & np.isfinite(c)]
+        row.update(
+            chl_median=round(float(np.median(cv)), 2) if cv.size else None,
+            chl_p90=round(float(np.percentile(cv, 90)), 2) if cv.size else None,
+            elevated_km2=round(float(elev.sum() * px_km2), 4), elevated_pct=round(100 * float(elev.sum()) / nvw, 2),
+            bloom25_km2=round(float(b25.sum() * px_km2), 4), bloom25_pct=round(100 * float(b25.sum()) / nvw, 2),
+            scum_km2=round(float(scum.sum() * px_km2), 4), scum_pct=round(100 * float(scum.sum()) / nvw, 2),
+            method="rf-chl")
+        cls[elev] = C_ELEV
+        cls[b25] = C_BLOOM
+        cls[scum] = C_SCUM
+    else:
+        cls[bloom] = C_ELEV
+        row["method"] = "ndci"
+    cls[lake & inv] = C_CLOUD
     return row, cls, sam

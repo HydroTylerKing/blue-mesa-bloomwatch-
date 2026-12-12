@@ -47,3 +47,20 @@ still commit `publish/last_update.json` so the repo shows the last check.
   row is removed from `timeseries.csv`.
 * Thresholds live in `site.json` → `settings` (see `BLOOMWATCH.md`). Changing them
   only affects new acquisitions unless `timeseries.csv` is deleted and rebuilt.
+
+
+## Chlorophyll model (since December 2026)
+
+Bloom detection uses a random forest chlorophyll-a model after King et al. (2025, JAWRA),
+saved in `data/blue-mesa-reservoir-co/model/chl_rf.joblib` (scikit-learn version pinned in
+pyproject.toml). Rebuild it with `python train_chl.py` (add `--extract` to re-read the archive
+at the sample points in `reference/chl_model_training.csv`, USGS data release 10.5066/P9XULQAS).
+
+Map classes (results/maps/*_bloom.tif): 0 chl < 10 µg/L, 1 10–25 µg/L, 3 ≥ 25 µg/L,
+4 surface scum (FAI > 0.01, B11 < 0.25·B08, ≥ 40 m from shore), 2 outside water, 255 cloud
+(plus a 40 m ring). Series columns: elevated_pct/km2 (≥ 10 or scum), bloom25_pct/km2
+(≥ 25 or scum), scum_pct/km2, chl_median, chl_p90, method.
+
+Images: results/png/<key>_bloom.png (map), results/truecolor/<key>_truecolor.jpg, and
+results/pair/<key>_pair.jpg (both side by side; git-ignored, rebuilt by `update`). Only the
+pairs and frequency maps are uploaded to the dashboard; the email attaches the two singles.
