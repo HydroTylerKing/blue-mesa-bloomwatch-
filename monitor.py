@@ -123,6 +123,7 @@ def cmd_update(args):
     lake, profile = lake_mask(site)
     png_dir = os.path.join(site["results"], "png")
     os.makedirs(png_dir, exist_ok=True)
+    uploaded = load_assets(site)
     for tif in sorted(glob.glob(os.path.join(site["results"], "maps", "*_bloom.tif"))):
         png = os.path.join(png_dir, os.path.basename(tif).replace(".tif", ".png"))
         if not os.path.exists(png):
@@ -130,6 +131,10 @@ def cmd_update(args):
         key = os.path.basename(tif)[:-len("_bloom.tif")]
         tc = os.path.join(site["results"], "truecolor", f"{key}_truecolor.jpg")
         pair = os.path.join(site["results"], "pair", f"{key}_pair.jpg")
+        # Pairs are git-ignored: on a fresh clone, rebuild only those not yet on the
+        # dashboard (re-encoding a JPEG with another library version changes its bytes).
+        if not os.path.exists(pair) and rel(pair) in uploaded:
+            continue
         if os.path.exists(tc) and (not os.path.exists(pair) or os.path.getmtime(pair) < os.path.getmtime(png)):
             os.makedirs(os.path.dirname(pair), exist_ok=True)
             maps.pair_png(tc, png, pair)
