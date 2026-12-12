@@ -1,0 +1,160 @@
+{
+  "acquisitions": 1136,
+  "usable": 225,
+  "excluded": {
+    "cloud/ice": 619,
+    "outside season": 287,
+    "haze/smoke": 5
+  },
+  "first_date": "2015-08-11",
+  "last_date": "2026-12-11",
+  "peak": {
+    "date": "2019-09-29",
+    "index_bloom_km2": 13.7328,
+    "index_bloom_pct": 43.38,
+    "visible_pct": 98.1
+  },
+  "monthly_median_bloom_pct": {
+    "4": 3.7,
+    "5": 2.9,
+    "6": 2.7,
+    "7": 3.1,
+    "8": 3.9,
+    "9": 8.4,
+    "10": 5.8,
+    "11": 4.8
+  },
+  "years": [
+    {
+      "year": 2016,
+      "scenes": 4,
+      "mean_bloom_pct": 2.7,
+      "median_bloom_pct": 2.4,
+      "peak_bloom_km2": 1.2816,
+      "peak_bloom_pct": 4.49,
+      "peak_date": "2016-09-14",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2017,
+      "scenes": 10,
+      "mean_bloom_pct": 2.6,
+      "median_bloom_pct": 1.8,
+      "peak_bloom_km2": 2.2716,
+      "peak_bloom_pct": 8.35,
+      "peak_date": "2017-09-09",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2018,
+      "scenes": 14,
+      "mean_bloom_pct": 4.5,
+      "median_bloom_pct": 4.3,
+      "peak_bloom_km2": 1.8508,
+      "peak_bloom_pct": 8.96,
+      "peak_date": "2018-09-14",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2019,
+      "scenes": 25,
+      "mean_bloom_pct": 10.8,
+      "median_bloom_pct": 4.3,
+      "peak_bloom_km2": 13.7328,
+      "peak_bloom_pct": 43.38,
+      "peak_date": "2019-09-29",
+      "scenes_over_25pct": 4,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2020,
+      "scenes": 20,
+      "mean_bloom_pct": 7.4,
+      "median_bloom_pct": 4.2,
+      "peak_bloom_km2": 5.0668,
+      "peak_bloom_pct": 18.94,
+      "peak_date": "2020-09-18",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2021,
+      "scenes": 15,
+      "mean_bloom_pct": 12.7,
+      "median_bloom_pct": 9.1,
+      "peak_bloom_km2": 8.0304,
+      "peak_bloom_pct": 37.28,
+      "peak_date": "2021-08-24",
+      "scenes_over_25pct": 2,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2022,
+      "scenes": 14,
+      "mean_bloom_pct": 9.1,
+      "median_bloom_pct": 8.8,
+      "peak_bloom_km2": 4.2024,
+      "peak_bloom_pct": 19.78,
+      "peak_date": "2022-09-18",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2023,
+      "scenes": 22,
+      "mean_bloom_pct": 3.1,
+      "median_bloom_pct": 2.7,
+      "peak_bloom_km2": 1.6948,
+      "peak_bloom_pct": 5.79,
+      "peak_date": "2023-08-24",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2024,
+      "scenes": 18,
+      "mean_bloom_pct": 4.5,
+      "median_bloom_pct": 3.3,
+      "peak_bloom_km2": 6.0636,
+      "peak_bloom_pct": 19.96,
+      "peak_date": "2024-07-24",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2025,
+      "scenes": 16,
+      "mean_bloom_pct": 5.5,
+      "median_bloom_pct": 5.4,
+      "peak_bloom_km2": 2.7404,
+      "peak_bloom_pct": 11.04,
+      "peak_date": "2025-10-17",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    },
+    {
+      "year": 2026,
+      "scenes": 14,
+      "mean_bloom_pct": 5.2,
+      "median_bloom_pct": 5.6,
+      "peak_bloom_km2": 1.4632,
+      "peak_bloom_pct": 9.55,
+      "peak_date": "2026-08-15",
+      "scenes_over_25pct": 0,
+      "sam_mean_pct": null
+    }
+  ],
+  "waterbody": {
+    "name": "Blue Mesa Reservoir",
+    "area_km2": 36.308,
+    "gnis_id": "00186973",
+    "ftype": "",
+    "states": [
+      "CO"
+    ],
+    "source": "NHD"
+  }
+}

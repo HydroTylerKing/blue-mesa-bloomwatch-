@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bloomwatch"
+version = "0.2.0"
+description = "Algal bloom time series for any US lake from USGS Sentinel-2 ACOLITE-DSF imagery"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "scipy",
+    "rasterio>=1.3",
+    "shapely>=2",
+    "pyproj",
+    "mgrs",
+    "requests",
+    "matplotlib",
+    "pillow",
+]
+
+[project.optional-dependencies]
+sam = ["torch>=2.3", "sam2>=1.1.0"]
+test = ["pytest"]
+
+[project.scripts]
+bloomwatch = "bloomwatch.cli:main"
+bloomseg = "bloomseg.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bloomwatch*", "bloomseg*"]

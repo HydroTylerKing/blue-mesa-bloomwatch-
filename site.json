@@ -1,0 +1,47 @@
+{
+  "name": "Blue Mesa Reservoir",
+  "query": "Blue Mesa Reservoir, CO",
+  "slug": "blue-mesa-reservoir-co",
+  "pick": 1,
+  "wqp_days": 7,
+  "settings": {
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "zones": [
+    {
+      "name": "Iola",
+      "min_lon": -107.1438
+    },
+    {
+      "name": "Cebolla",
+      "min_lon": -107.2533,
+      "max_lon": -107.1438
+    },
+    {
+      "name": "Sapinero",
+      "max_lon": -107.2533
+    }
+  ],
+  "zones_source": "Basin boundaries from King, Bean & Gohring, USGS data release 10.5066/P9XULQAS",
+  "dashboard_slug": "c6af7014-3fd5-499c-8820-22f59d0c1778",
+  "dashboard_url": "https://claude.ai/artifact/RY15zrFQUsoGtRDTkGMsEF",
+  "datasets": {
+    "scenes": "data/blue-mesa-reservoir-co/publish/scenes.json",
+    "maps": "data/blue-mesa-reservoir-co/publish/maps.json",
+    "freq": "data/blue-mesa-reservoir-co/publish/freq.json",
+    "wqp": "data/blue-mesa-reservoir-co/publish/wqp.json",
+    "wqp_sites": "data/blue-mesa-reservoir-co/publish/wqp_sites.json",
+    "zones": "data/blue-mesa-reservoir-co/publish/zones.json",
+    "ref_chl": "data/blue-mesa-reservoir-co/publish/ref_chl.json",
+    "calib": "data/blue-mesa-reservoir-co/publish/calib.json"
+  }
+}

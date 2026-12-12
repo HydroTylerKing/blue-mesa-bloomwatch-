@@ -1,0 +1,68 @@
+[
+ {
+  "label": "2017",
+  "scenes": 10,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2017.png",
+  "lake_mean_pct": 3.3
+ },
+ {
+  "label": "2018",
+  "scenes": 14,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2018.png",
+  "lake_mean_pct": 7.5
+ },
+ {
+  "label": "2019",
+  "scenes": 25,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2019.png",
+  "lake_mean_pct": 12.0
+ },
+ {
+  "label": "2020",
+  "scenes": 20,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2020.png",
+  "lake_mean_pct": 11.0
+ },
+ {
+  "label": "2021",
+  "scenes": 15,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2021.png",
+  "lake_mean_pct": 16.9
+ },
+ {
+  "label": "2022",
+  "scenes": 14,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2022.png",
+  "lake_mean_pct": 13.7
+ },
+ {
+  "label": "2023",
+  "scenes": 22,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2023.png",
+  "lake_mean_pct": 4.6
+ },
+ {
+  "label": "2024",
+  "scenes": 18,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2024.png",
+  "lake_mean_pct": 7.2
+ },
+ {
+  "label": "2025",
+  "scenes": 16,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2025.png",
+  "lake_mean_pct": 8.3
+ },
+ {
+  "label": "2026",
+  "scenes": 14,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2026.png",
+  "lake_mean_pct": 9.5
+ },
+ {
+  "label": "all",
+  "scenes": 172,
+  "png": "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_all.png",
+  "lake_mean_pct": 9.5
+ }
+]

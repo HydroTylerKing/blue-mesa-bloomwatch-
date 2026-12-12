@@ -1,0 +1,427 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .bm { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .bm h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .bm h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .bm h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-sm) 0 0; }
+  .bm .lede { margin: var(--cds-gap-xs) 0 0; font-size: var(--cds-font-size-body); }
+  .bm .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+  .bm .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
+  .bm .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .bm .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; }
+  .bm .head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-md); flex-wrap: wrap; }
+  .bm .chart { position: relative; min-height: 260px; }
+  .bm .mini { position: relative; min-height: 150px; }
+  .bm svg { display: block; width: 100%; }
+  .bm svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .bm .domain, .bm .tick line { stroke: var(--cds-chart-axis); }
+  .bm .grid line { stroke: var(--cds-chart-grid); }
+  .bm .grid .domain { display: none; }
+  .bm .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0; }
+  .bm .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  .bm .mapbox { position: relative; min-height: 200px; }
+  .bm .mapbox img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .bm .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .bm .tip b { color: var(--color-fg); }
+  .bm .tablewrap { overflow-x: auto; }
+  .bm table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .bm th, .bm td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .bm th:first-child, .bm td:first-child { text-align: left; }
+  .bm th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .bm .ramp { display: inline-block; width: 120px; height: 10px; border-radius: 2px; vertical-align: middle; background: linear-gradient(90deg, rgb(233,245,225), rgb(0,90,50)); margin: 0 6px; }
+  .bm details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .bm details li { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+</style>
+
+<div class="bm">
+  <header id="top">
+    <h1>Blue Mesa Reservoir algal bloom monitor</h1>
+    <p class="lede">On the latest clear image, <b data-draw="latest-date" data-source="latest" data-field="date" data-row="0" class="dash-skeleton">—</b>, <b data-draw="latest-pct" data-source="latest" data-field="index_bloom_pct" data-row="0" class="dash-skeleton">—</b>% of the visible reservoir was in bloom (<span data-draw="latest-km2" data-source="latest" data-field="index_bloom_km2" data-row="0">—</span> km²).</p>
+    <p class="muted">Sentinel-2 imagery (USGS ACOLITE-DSF aquatic reflectance, 20 m), checked daily for new scenes. Bloom = chlorophyll index NDCI ≥ 0.10 or floating-algae scum; dates with cloud, ice, haze or smoke over the reservoir are left out.</p>
+  </header>
+
+  <div class="tiles">
+    <div class="card" id="tile-latest" data-embeddable>
+      <p class="muted">Latest clear image</p>
+      <p class="big"><span data-draw="t-latest" data-source="latest" data-field="index_bloom_pct" data-row="0" class="dash-skeleton">—</span>%</p>
+      <p class="muted">in bloom, <span data-draw="t-latest-date" data-source="latest" data-field="date" data-row="0">—</span></p>
+    </div>
+    <div class="card" id="tile-year" data-embeddable>
+      <p class="muted">Peak this year</p>
+      <p class="big"><span data-draw="t-peak" data-source="yearpeak" data-field="index_bloom_km2" data-row="0" class="dash-skeleton">—</span> km²</p>
+      <p class="muted"><span data-draw="t-peak-date" data-source="yearpeak" data-field="date" data-row="0">—</span></p>
+    </div>
+    <div class="card" id="tile-scenes" data-embeddable>
+      <p class="muted">Usable images since 2015</p>
+      <p class="big"><span data-draw="t-usable" data-source="counts" data-field="usable" data-row="0" class="dash-skeleton">—</span></p>
+      <p class="muted">of <span data-draw="t-total" data-source="counts" data-field="total" data-row="0">—</span> acquisitions</p>
+    </div>
+    <div class="card" id="tile-wqp" data-embeddable>
+      <p class="muted">Water samples</p>
+      <p class="big"><span data-draw="t-wqp" data-source="counts" data-field="wqp_results" data-row="0" class="dash-skeleton">—</span></p>
+      <p class="muted">results at <span data-draw="t-sites" data-source="counts" data-field="wqp_sites" data-row="0">—</span> sites</p>
+    </div>
+  </div>
+
+  <section class="card" id="map" data-embeddable>
+    <div class="head">
+      <div>
+        <h2>Bloom map</h2>
+        <p class="muted"><span data-draw="map-caption" data-source="maps">—</span></p>
+      </div>
+      <select class="dash-select" data-draw="map-date" aria-label="Image date" data-source="maps"></select>
+    </div>
+    <div class="legend"><span><i style="background: rgb(46,158,68)"></i>Bloom</span><span><i style="background: rgb(59,125,216)"></i>Open water</span><span><i style="background: rgb(190,190,190)"></i>Cloud</span><span><i style="background: rgb(225,225,225)"></i>Exposed bed</span></div>
+    <div class="mapbox" data-draw="map-img" data-source="maps"></div>
+  </section>
+
+  <section class="card" id="timeseries" data-embeddable>
+    <div class="head">
+      <div>
+        <h2>Share of the reservoir in bloom, each clear image</h2>
+        <p class="muted">Pick a point to show its map above.</p>
+      </div>
+      <select class="dash-select" data-draw="year" aria-label="Year" data-source="years"></select>
+    </div>
+    <div class="chart" data-draw="ts" data-source="scenes"></div>
+  </section>
+
+  <section class="card" id="insitu" data-embeddable>
+    <h2>Water samples</h2>
+    <p class="muted">Water Quality Portal results at reservoir monitoring sites, plus microcystins and cyanobacteria counts from Qi et al. 2025 (USGS data release 10.5066/P14VZMGQ). Same time window as the chart above; hollow points are below the detection limit.</p>
+    <h3>Chlorophyll a</h3>
+    <div class="mini" data-draw="w-chlorophyll" data-source="wqp"></div>
+    <h3>Cyanotoxins</h3>
+    <div class="mini" data-draw="w-toxins" data-source="wqp"></div>
+    <h3>Phycocyanin and cyanobacteria</h3>
+    <div class="mini" data-draw="w-cyano" data-source="wqp"></div>
+    <h3>Secchi depth (m)</h3>
+    <div class="mini" data-draw="w-clarity" data-source="wqp"></div>
+    <h3>Turbidity</h3>
+    <div class="mini" data-draw="w-turbidity" data-source="wqp"></div>
+  </section>
+
+  <section class="card" id="basins" data-embeddable>
+    <h2>Bloom share by basin</h2>
+    <p class="muted">Iola (east, shallowest), Cebolla and Sapinero (west), as defined in King, Bean &amp; Gohring (USGS data release 10.5066/P9XULQAS). Same time window as above; basins more than 20% cloud-covered are left out.</p>
+    <div class="legend" data-draw="basin-legend"></div>
+    <div class="chart" data-draw="basin-ts" data-source="zones"></div>
+  </section>
+
+  <section class="card" id="modeled-chl" data-embeddable>
+    <h2>Modeled chlorophyll a by basin, 2016–2023</h2>
+    <p class="muted">90th percentile of Random Forest modeled chlorophyll a (µg/L), King, Bean &amp; Gohring, USGS data release 10.5066/P9XULQAS. An independent satellite record to compare with the bloom share above.</p>
+    <div class="chart" data-draw="ref-ts" data-source="ref_chl"></div>
+  </section>
+
+  <section class="card" id="calibration" data-embeddable>
+    <h2>How the bloom index relates to measured chlorophyll</h2>
+    <p class="muted">In-situ chlorophyll a from the King et al. data release against NDCI from the same-day ACOLITE-DSF image at each sample (3×3 pixels). The dashed line is the bloom threshold, NDCI 0.10.</p>
+    <div class="chart" data-draw="calib" data-source="calib"></div>
+  </section>
+
+  <section class="card" id="annual" data-embeddable>
+    <h2>June–October average bloom share by year</h2>
+    <div class="chart" data-draw="bars" data-source="annual"></div>
+  </section>
+
+  <section class="card" id="frequency" data-embeddable>
+    <div class="head">
+      <div>
+        <h2>Where blooms recur</h2>
+        <p class="muted">Share of clear June–October images on which each spot was in bloom. <span class="ramp"></span> 0% → 50% or more</p>
+      </div>
+      <select class="dash-select" data-draw="freq-sel" aria-label="Frequency period" data-source="freq"></select>
+    </div>
+    <div class="mapbox" data-draw="freq-img" data-source="freq"></div>
+  </section>
+
+  <section class="card" id="matchups" data-embeddable>
+    <h2>Satellite vs. chlorophyll samples (within 3 days)</h2>
+    <div class="tablewrap">
+      <table data-source="matchups" data-row-key="key">
+        <thead><tr><th data-field="sample_date">Sample date</th><th data-field="site">Site</th><th data-field="chla">Chl a</th><th data-field="unit">Unit</th><th data-field="image_date">Image date</th><th data-field="index_bloom_pct">Bloom %</th><th data-field="ndci_median">Median NDCI</th></tr></thead>
+        <tbody data-draw="match-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>Method and caveats</summary>
+    <ul>
+      <li>Each new Sentinel-2 acquisition in the USGS ACOLITE-DSF archive is processed by a daily scheduled task; the code, the full time series and every map are kept in the blue-mesa-bloomwatch GitHub repo.</li>
+      <li>Lake outline: USGS National Hydrography Dataset. Within it, open water is found on each image, so drawdown shows as exposed bed rather than as water.</li>
+      <li>Bloom = NDCI (B05−B04)/(B05+B04) ≥ 0.10 with red-edge reflectance ≥ 0.01, or Floating Algae Index &gt; 0.01. By the general Mishra &amp; Mishra (2012) relation NDCI 0.10 is about 25 µg/L chlorophyll a (see the Blue Mesa calibration below); it measures chlorophyll, not toxins.</li>
+      <li>Images are used only if at least 80% of the reservoir is free of cloud and ice, water-leaving blue reflectance is low (no haze or smoke), and the scum index alone flags no more than 10% of the reservoir.</li>
+      <li>Water samples are every result in the Water Quality Portal at lake and reservoir monitoring locations inside the outline (legacy and WQX 3.0 services, refreshed weekly), plus total microcystins and cyanobacteria counts from Qi et al. 2025 (USGS data release 10.5066/P14VZMGQ), where microcystin non-detects are drawn at 0.</li>
+      <li>Calibration against 58 in-situ chlorophyll samples (King et al. data release): median NDCI was −0.19 below 5 µg/L, −0.10 at 5–10, +0.06 at 10–20 and +0.22 above 20 µg/L. At Blue Mesa the 0.10 threshold therefore marks roughly 10–20 µg/L, lower than the 25 µg/L of the general Mishra &amp; Mishra (2012) relation.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  const fmtDate = d3.utcFormat('%b %-d, %Y');
+  const parse = d3.utcParse('%Y-%m-%d');
+  const f1 = d3.format('.1f');
+  window.bm = window.bm || { year: '', mapDate: null, freq: 'all' };
+  const isBlob = (u) => typeof u === 'string' && u.startsWith('/_blob/');
+
+  dash.calc('latest', {
+    title: 'Latest usable image', description: 'The most recent acquisition that passed the cloud, ice and haze checks.',
+    inputs: ['scenes'],
+    fn: (scenes) => { const u = scenes.filter((r) => r.usable === 1); const r = u[u.length - 1]; return r ? [{ date: r.date, index_bloom_pct: r.index_bloom_pct, index_bloom_km2: r.index_bloom_km2 }] : []; },
+  });
+  dash.calc('yearpeak', {
+    title: 'Largest bloom area in the latest year', description: 'Usable images in the calendar year of the latest acquisition.',
+    inputs: ['scenes'],
+    fn: (scenes) => { if (!scenes.length) return []; const y = scenes[scenes.length - 1].year; const p = d3.greatest(scenes.filter((r) => r.usable === 1 && r.year === y), (r) => r.index_bloom_km2); return p ? [{ date: p.date, index_bloom_km2: p.index_bloom_km2, index_bloom_pct: p.index_bloom_pct }] : []; },
+  });
+  dash.calc('counts', {
+    title: 'Counts', description: 'Acquisitions, usable images, water-sample results and sites.',
+    inputs: ['scenes', 'wqp', 'wqp_sites'],
+    fn: (scenes, wqp, sites) => [{ total: scenes.length, usable: scenes.filter((r) => r.usable === 1).length, wqp_results: wqp.length, wqp_sites: new Set(wqp.map((r) => r.site)).size || sites.length }],
+  });
+  dash.calc('annual', {
+    title: 'June–October average by year', description: 'Mean bloom share of the visible reservoir over usable June–October images.',
+    inputs: ['scenes'],
+    fn: (scenes) => d3.groups(scenes.filter((r) => r.usable === 1 && r.month >= 6 && r.month <= 10), (r) => r.year)
+      .map(([year, rs]) => ({ year, scenes: rs.length, mean_pct: Math.round(d3.mean(rs, (r) => r.index_bloom_pct) * 10) / 10, max_pct: d3.max(rs, (r) => r.index_bloom_pct) }))
+      .sort((a, b) => a.year - b.year),
+  });
+  dash.calc('years', {
+    title: 'Years with usable images', inputs: ['scenes'],
+    fn: (scenes) => Array.from(new Set(scenes.filter((r) => r.usable === 1).map((r) => r.year))).sort().map((year) => ({ year })),
+  });
+  dash.calc('matchups', {
+    title: 'Chlorophyll samples matched to images', description: 'Each chlorophyll a result paired with the nearest usable image within 3 days.',
+    inputs: ['wqp', 'scenes'],
+    fn: (wqp, scenes) => {
+      const imgs = scenes.filter((r) => r.usable === 1).map((r) => ({ ...r, t: +parse(r.date) }));
+      const out = [];
+      for (const w of wqp.filter((r) => r.group === 'chlorophyll' && r.measure === 'Chlorophyll a' && r.unit === 'µg/L' && r.date)) {
+        const t = +parse(w.date); const best = d3.least(imgs, (r) => Math.abs(r.t - t));
+        if (best && Math.abs(best.t - t) <= 3 * 864e5) out.push({ key: `${w.date}|${w.site}|${w.value}|${w.depth || ''}`, sample_date: w.date, site: w.site, chla: w.value, unit: w.unit || '', image_date: best.date, index_bloom_pct: best.index_bloom_pct, ndci_median: best.ndci_median });
+      }
+      return out.sort((a, b) => d3.descending(a.sample_date, b.sample_date));
+    },
+  });
+
+  function text(name, id, field, f) {
+    dash.draw(name, (el) => {
+      const d = dash.data(id);
+      el.classList.toggle('dash-skeleton', d.status === 'loading');
+      el.textContent = d.status === 'ok' && d.data.length && d.data[0][field] != null ? f(d.data[0][field]) : '—';
+    });
+  }
+  text('latest-date', 'latest', 'date', (v) => fmtDate(parse(v)));
+  text('latest-pct', 'latest', 'index_bloom_pct', (v) => d3.format('.0f')(v));
+  text('latest-km2', 'latest', 'index_bloom_km2', f1);
+  text('t-latest', 'latest', 'index_bloom_pct', (v) => d3.format('.0f')(v));
+  text('t-latest-date', 'latest', 'date', (v) => fmtDate(parse(v)));
+  text('t-peak', 'yearpeak', 'index_bloom_km2', f1);
+  text('t-peak-date', 'yearpeak', 'date', (v) => fmtDate(parse(v)));
+  text('t-usable', 'counts', 'usable', d3.format(','));
+  text('t-total', 'counts', 'total', d3.format(','));
+  text('t-wqp', 'counts', 'wqp_results', d3.format(','));
+  text('t-sites', 'counts', 'wqp_sites', d3.format(','));
+
+  function tooltip(el) {
+    const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t);
+    return {
+      show(x, y, lines) {
+        t.replaceChildren(...lines.map(([b, s]) => { const d = document.createElement('div'); if (b) { const e = document.createElement('b'); e.textContent = b; d.appendChild(e); } if (s) d.appendChild(document.createTextNode((b ? ' ' : '') + s)); return d; }));
+        t.hidden = false; const w = t.offsetWidth, W = el.clientWidth;
+        t.style.left = Math.max(0, Math.min(W - w, x + 12)) + 'px'; t.style.top = Math.max(0, y - 10) + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  }
+
+  // ---- map browser
+  function mapRows() { const d = dash.data('maps'); return d.status === 'ok' ? d.data.filter((r) => isBlob(r.url)) : []; }
+  function currentMap() { const rows = mapRows(); return rows.find((r) => r.date === window.bm.mapDate) || rows[rows.length - 1]; }
+  dash.draw('map-date', (sel) => {
+    const rows = mapRows();
+    sel.replaceChildren(...rows.slice().reverse().map((r) => new Option(`${r.date}  (${d3.format('.0f')(r.index_bloom_pct)}% bloom)`, r.date)));
+    const c = currentMap(); if (c) sel.value = c.date;
+    sel.onchange = () => { window.bm.mapDate = sel.value; dash.draw('map-img'); dash.draw('map-caption'); dash.draw('ts'); };
+  });
+  dash.draw('map-caption', (el) => {
+    const c = currentMap();
+    el.textContent = c ? `${fmtDate(parse(c.date))}, ${c.satellite}: ${f1(c.index_bloom_pct)}% of the visible reservoir in bloom (${f1(c.index_bloom_km2)} km²), ${d3.format('.0f')(c.visible_pct)}% of the reservoir visible.` : '—';
+  });
+  dash.draw('map-img', (el) => {
+    const d = dash.data('maps'); const c = currentMap();
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'The maps failed to load.'; return; }
+    if (!c) { el.textContent = '—'; return; }
+    const img = document.createElement('img'); img.src = c.url; img.alt = `Bloom map of Blue Mesa Reservoir on ${c.date}`; el.appendChild(img);
+  });
+
+  // ---- shared time window
+  function windowDomain(rows) {
+    if (window.bm.year) return [new Date(Date.UTC(+window.bm.year, 0, 1)), new Date(Date.UTC(+window.bm.year, 11, 31))];
+    const ext = d3.extent(rows, (r) => parse(r.date)); return ext[0] ? ext : [new Date(Date.UTC(2015, 6, 1)), new Date()];
+  }
+  dash.draw('year', (sel) => {
+    const y = dash.data('years');
+    sel.replaceChildren(new Option('All years', ''), ...(y.status === 'ok' ? y.data : []).map((r) => new Option(String(r.year), String(r.year))));
+    sel.value = window.bm.year;
+    sel.onchange = () => { window.bm.year = sel.value; ['ts', 'basin-ts', 'ref-ts', 'w-chlorophyll', 'w-toxins', 'w-cyano', 'w-clarity', 'w-turbidity'].forEach((n) => dash.draw(n)); };
+  });
+
+  function axes(svg, x, y, W, H, m, yfmt) {
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 90))).tickFormat(window.bm.year ? d3.utcFormat('%b') : d3.utcFormat('%Y')));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(yfmt));
+  }
+
+  dash.draw('ts', (el) => {
+    const d = dash.data('scenes'); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The image data failed to load.' : '—'; return; }
+    const all = d.data.filter((r) => r.usable === 1);
+    const rows = (window.bm.year ? all.filter((r) => String(r.year) === window.bm.year) : all).map((r) => ({ ...r, _d: parse(r.date) }));
+    if (!rows.length) { el.textContent = 'No clear images in this period.'; return; }
+    const W = el.clientWidth, H = 260, m = { t: 10, r: 12, b: 24, l: 38 };
+    const x = d3.scaleUtc().domain(windowDomain(rows)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Share of the reservoir in bloom on each clear image');
+    axes(svg, x, y, W, H, m, (v) => v + '%');
+    const r = W < 500 ? 2.5 : 3.5;
+    const sel = currentMap();
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (v) => x(v._d)).attr('cy', (v) => y(v.index_bloom_pct)).attr('r', r)
+      .style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 1);
+    if (sel) { const s = rows.find((v) => v.date === sel.date); if (s) svg.append('circle').attr('cx', x(s._d)).attr('cy', y(s.index_bloom_pct)).attr('r', r + 3).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.5); }
+    const tip = tooltip(el); const pts = rows.map((v) => [x(v._d), v]);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent').style('cursor', 'pointer')
+      .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev); const b = d3.least(pts, (p) => Math.abs(p[0] - px)); if (!b) return; const v = b[1];
+        tip.show(b[0], py, [[fmtDate(v._d), ''], ['Bloom:', `${f1(v.index_bloom_pct)}% (${f1(v.index_bloom_km2)} km²)`], ['Reservoir visible:', `${f1(v.visible_pct)}%`]]); })
+      .on('pointerleave', () => tip.hide())
+      .on('click', (ev) => { const [px] = d3.pointer(ev); const b = d3.least(pts, (p) => Math.abs(p[0] - px)); if (b) { window.bm.mapDate = b[1].date; ['map-img', 'map-caption', 'map-date', 'ts'].forEach((n) => dash.draw(n)); } });
+  });
+
+  function wqpChart(group, label) {
+    dash.draw('w-' + group, (el) => {
+      const d = dash.data('wqp'), s = dash.data('scenes'); el.replaceChildren();
+      if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The water-sample data failed to load.' : '—'; return; }
+      let rows = d.data.filter((r) => r.group === group && r.date && r.value != null).map((r) => ({ ...r, _d: parse(r.date) }));
+      if (window.bm.year) rows = rows.filter((r) => r.date.startsWith(window.bm.year));
+      if (!rows.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = window.bm.year ? 'No samples in this year.' : 'No samples for this reservoir.'; el.appendChild(p); return; }
+      const lab = (r) => `${r.measure || r.name}${r.unit ? ' (' + r.unit + ')' : ''}`;
+      const names = Array.from(new Set(rows.map(lab)));
+      const W = el.clientWidth, H = 150, m = { t: 8, r: 12, b: 22, l: 44 };
+      const x = d3.scaleUtc().domain(windowDomain(s.status === 'ok' ? s.data.filter((r) => r.usable === 1) : rows)).range([m.l, W - m.r]);
+      const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.value) * 1.08 || 1]).nice().range([H - m.b, m.t]);
+      const leg = document.createElement('div'); leg.className = 'legend';
+      names.slice(0, 6).forEach((n, i) => { const sp = document.createElement('span'); const ic = document.createElement('i'); ic.style.background = dash.colors[i % dash.colors.length]; ic.style.borderRadius = '50%'; sp.append(ic, document.createTextNode(n)); leg.appendChild(sp); });
+      el.appendChild(leg);
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `${label} measurements over time`);
+      axes(svg, x, y, W, H, m, d3.format('~s'));
+      const ci = (r) => dash.colors[Math.max(0, names.indexOf(lab(r))) % dash.colors.length];
+      svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r._d)).attr('cy', (r) => y(r.value)).attr('r', 3)
+        .style('fill', (r) => (r.nondetect ? 'none' : ci(r))).style('stroke', ci).style('stroke-width', 1.2);
+      const tip = tooltip(el); const pts = rows.map((r) => [x(r._d), y(r.value), r]);
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+        .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev); const b = d3.least(pts, (p) => Math.hypot(p[0] - px, (p[1] - py) / 3)); if (!b) return; const r = b[2];
+          tip.show(b[0], py + leg.offsetHeight, [[fmtDate(r._d), r.site], [r.name + ':', `${r.nondetect ? '< ' : ''}${d3.format('~g')(r.value)} ${r.unit || ''}`], ['Depth:', r.depth ? `${r.depth} ${r.depth_unit || ''}` : '—']]); })
+        .on('pointerleave', () => tip.hide());
+    });
+  }
+  wqpChart('chlorophyll', 'Chlorophyll a'); wqpChart('toxins', 'Cyanotoxin'); wqpChart('cyano', 'Phycocyanin and cyanobacteria'); wqpChart('clarity', 'Secchi depth'); wqpChart('turbidity', 'Turbidity');
+
+  const BASINS = ['Iola', 'Cebolla', 'Sapinero'];
+  const basinColor = (b) => dash.colors[Math.max(0, BASINS.indexOf(b)) % dash.colors.length];
+  dash.draw('basin-legend', (el) => {
+    el.replaceChildren(...BASINS.map((b) => { const sp = document.createElement('span'); const i = document.createElement('i'); i.style.background = basinColor(b); i.style.borderRadius = '50%'; sp.append(i, document.createTextNode(b)); return sp; }));
+  });
+  function basinChart(name, source, valueKey, basinKey, yLabel, yfmt, filter) {
+    dash.draw(name, (el) => {
+      const d = dash.data(source), s = dash.data('scenes'); el.replaceChildren();
+      if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This data failed to load.' : '—'; return; }
+      let rows = d.data.filter((r) => r[valueKey] != null && (!filter || filter(r))).map((r) => ({ ...r, _d: parse(r.date) }));
+      if (window.bm.year) rows = rows.filter((r) => r.date.startsWith(window.bm.year));
+      if (!rows.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No values in this period.'; el.appendChild(p); return; }
+      const W = el.clientWidth, H = 240, m = { t: 10, r: 12, b: 24, l: 40 };
+      const x = d3.scaleUtc().domain(windowDomain(s.status === 'ok' ? s.data.filter((r) => r.usable === 1) : rows)).range([m.l, W - m.r]);
+      const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[valueKey]) * 1.05 || 1]).nice().range([H - m.b, m.t]);
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', yLabel + ' by basin over time');
+      axes(svg, x, y, W, H, m, yfmt);
+      svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r._d)).attr('cy', (r) => y(r[valueKey])).attr('r', W < 500 ? 2.2 : 3)
+        .style('fill', (r) => basinColor(r[basinKey])).style('stroke', 'var(--color-panel)').style('stroke-width', 0.8);
+      const tip = tooltip(el); const pts = rows.map((r) => [x(r._d), y(r[valueKey]), r]);
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+        .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev); const b = d3.least(pts, (p) => Math.hypot(p[0] - px, (p[1] - py) / 3)); if (!b) return; const r = b[2];
+          tip.show(b[0], py, [[fmtDate(r._d), r[basinKey]], [yLabel + ':', yfmt(r[valueKey])]]); })
+        .on('pointerleave', () => tip.hide());
+    });
+  }
+  basinChart('basin-ts', 'zones', 'bloom_pct', 'zone', 'Bloom share', (v) => d3.format('.0f')(v) + '%', (r) => r.cloud_pct <= 20);
+  basinChart('ref-ts', 'ref_chl', 'p90_chl', 'basin', '90th pct chl a', (v) => d3.format('.1f')(v) + ' µg/L');
+
+  dash.draw('calib', (el) => {
+    const d = dash.data('calib'); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The calibration data failed to load.' : '—'; return; }
+    const rows = d.data.filter((r) => r.chl > 0 && r.ndci != null);
+    const W = el.clientWidth, H = 260, m = { t: 10, r: 12, b: 36, l: 44 };
+    const x = d3.scaleLinear().domain(d3.extent(rows, (r) => r.ndci)).nice().range([m.l, W - m.r]);
+    const y = d3.scaleLog().domain([Math.max(0.5, d3.min(rows, (r) => r.chl) * 0.8), d3.max(rows, (r) => r.chl) * 1.2]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Measured chlorophyll a against satellite NDCI');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4, '~g').tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4, '~g'));
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('NDCI from Sentinel-2 (ACOLITE-DSF)');
+    svg.append('text').attr('transform', `translate(11,${(m.t + H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text('Chlorophyll a, µg/L');
+    if (x.domain()[0] < 0.1 && x.domain()[1] > 0.1) svg.append('line').attr('x1', x(0.1)).attr('x2', x(0.1)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.ndci)).attr('cy', (r) => y(r.chl)).attr('r', 4).style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 1);
+    const tip = tooltip(el); const pts = rows.map((r) => [x(r.ndci), y(r.chl), r]);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev); const b = d3.least(pts, (p) => Math.hypot(p[0] - px, p[1] - py)); if (!b) return; const r = b[2];
+        tip.show(b[0], b[1], [[r.obs_date, ''], ['Chl a:', `${d3.format('~g')(r.chl)} µg/L`], ['NDCI:', d3.format('.3f')(r.ndci)]]); })
+      .on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('bars', (el) => {
+    const d = dash.data('annual'); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The yearly summary failed to load.' : '—'; return; }
+    const rows = d.data; if (!rows.length) { el.textContent = 'No June–October images yet.'; return; }
+    const W = el.clientWidth, H = 240, m = { t: 14, r: 12, b: 24, l: 38 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.year)).range([m.l, W - m.r]).padding(0.25);
+    const y = d3.scaleLinear().domain([0, Math.max(5, d3.max(rows, (r) => r.mean_pct) * 1.15)]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Mean June to October bloom share by year');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((v, i) => W > 520 || i % 2 === 0)).tickFormat(String));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => v + '%'));
+    const bw = Math.min(28, x.bandwidth());
+    svg.append('g').selectAll('path').data(rows).join('path').style('fill', dash.colors[0])
+      .attr('d', (r) => { const x0 = x(r.year) + (x.bandwidth() - bw) / 2, y0 = y(r.mean_pct), y1 = y(0), rr = Math.min(4, (y1 - y0) / 2, bw / 2); return `M${x0},${y1}V${y0 + rr}Q${x0},${y0} ${x0 + rr},${y0}H${x0 + bw - rr}Q${x0 + bw},${y0} ${x0 + bw},${y0 + rr}V${y1}Z`; });
+    const tip = tooltip(el);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.year)).attr('y', m.t).attr('width', x.bandwidth()).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => { const [, py] = d3.pointer(ev, el); tip.show(x(r.year) + x.bandwidth() / 2, py, [[String(r.year), `${r.scenes} images`], ['Mean:', `${r.mean_pct}%`], ['Highest:', `${f1(r.max_pct)}%`]]); })
+      .on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('freq-sel', (sel) => {
+    const d = dash.data('freq'); const rows = d.status === 'ok' ? d.data.filter((r) => isBlob(r.url)) : [];
+    sel.replaceChildren(...rows.slice().reverse().map((r) => new Option(r.label === 'all' ? `All years (${r.scenes} images)` : `${r.label} (${r.scenes} images)`, r.label)));
+    sel.value = window.bm.freq;
+    sel.onchange = () => { window.bm.freq = sel.value; dash.draw('freq-img'); };
+  });
+  dash.draw('freq-img', (el) => {
+    const d = dash.data('freq'); el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'The frequency maps failed to load.'; return; }
+    const rows = d.status === 'ok' ? d.data.filter((r) => isBlob(r.url)) : [];
+    const c = rows.find((r) => r.label === window.bm.freq) || rows[rows.length - 1];
+    if (!c) { el.textContent = '—'; return; }
+    const img = document.createElement('img'); img.src = c.url; img.alt = `Bloom frequency map, ${c.label}`; el.appendChild(img);
+  });
+
+  dash.draw('match-rows', (tb) => {
+    const d = dash.data('matchups'); tb.replaceChildren();
+    if (d.status !== 'ok' || !d.data.length) { const td = tb.insertRow().insertCell(); td.colSpan = 7; td.textContent = d.status === 'error' ? 'The comparison failed to load.' : (d.status === 'ok' ? 'No chlorophyll samples within 3 days of a clear image.' : '—'); return; }
+    for (const r of d.data.slice(0, 40)) {
+      const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(r.key);
+      [r.sample_date, r.site, d3.format('~g')(r.chla), r.unit, r.image_date, f1(r.index_bloom_pct), r.ndci_median == null ? '—' : d3.format('.3f')(r.ndci_median)].forEach((v) => { tr.insertCell().textContent = v; });
+    }
+  });
+</script>
