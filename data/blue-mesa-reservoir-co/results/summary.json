@@ -1,13 +1,13 @@
 {
-  "acquisitions": 1136,
+  "acquisitions": 1137,
   "usable": 225,
   "excluded": {
     "cloud/ice": 619,
-    "outside season": 287,
+    "outside season": 288,
     "haze/smoke": 5
   },
   "first_date": "2015-08-11",
-  "last_date": "2026-12-11",
+  "last_date": "2026-12-13",
   "peak": {
     "date": "2019-09-24",
     "bloom_km2": 28.2864,
