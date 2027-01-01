@@ -1,7 +1,19 @@
 {
- "new_acquisitions": 0,
- "rows": 1145,
+ "new_acquisitions": 1,
+ "rows": 1146,
  "wqp": "WQP up to date",
- "images_to_upload": [],
- "at": "2026-12-31T02:14:07+00:00"
+ "images_to_upload": [
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2017.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2018.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2019.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2020.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2021.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2022.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2023.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2024.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2025.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_2026.png",
+  "data/blue-mesa-reservoir-co/results/frequency/bloom_frequency_all.png"
+ ],
+ "at": "2027-01-01T02:14:06+00:00"
 }
